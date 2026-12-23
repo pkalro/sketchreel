@@ -1,0 +1,1508 @@
+# Did AI Break Encryption? Post-Quantum Crypto, Explained (video 2: round-4 rebuild, synced)
+# First Principles Engineer · as of 12 Dec 2026 · say lines = crew/SCRIPT-v4.1.md, verbatim and in order (23 scenes, 191 lines)
+# Visual beats: crew/SCRIPT-v4.1.md VISUAL notes + crew/R4-DIRECTOR.md. Drawings reused from cut 4 (pqc-cut4.sketch) where a scene survives.
+#
+# HOW TO RECORD
+#   Present → "line by line", with "Show my narration" on. Each say line is one breath: press Space, read it, and its drawing runs while you speak.
+#   Space is ignored while a line is still drawing; every build is sized to finish inside its own line.
+#   A beat waits for one extra Space. Its "# SYNC:" note names the word to press it on (S01 "Yet.", S09 "Padlock open.", S15 "So the bit is 1").
+#   Replace "[Name]" in S02 before recording. Re-check Chrome's "Privacy and security" panel wording (S22) on the recording machine.
+#   The Outro (S23) is video 1's Outro copied exactly, plus a 15 s quiet hold for YouTube Studio's end-screen elements.
+#
+# LEGEND (comment tags)
+#   # R4:        round-4 rebuild (creator notes CREATOR-NOTES-R4.md; details in crew/R4-BUILD.md)
+#   # SYNC:      a wait / beat / order chosen so the visual lands on the word that names it
+#   # DIRECTOR:  staging from the director's plan; what the motion explains
+#   # CALLBACK:  a deliberate echo of video 1 (P vs NP) or of an earlier scene
+#
+# COLOUR KEY (v4.1, one meaning each)
+#   pink = the SENDER (icon, label, his actions) · blue = the RECEIVER (icon, label only) · red = the SNOOP, attacks, forgeries, "broken"
+#   teal = the combination only (the shared AES secret) · green = a private key (whoever owns it) + "correct ✓"
+#   blueprint = public (padlocks, clues, public patterns) · violet = seal / signature · amber (spark) + "~" = the smudge only · gray = notes, hedges
+#   Brand accents: spark underlines/sweeps on titles.
+#
+# STAGE (every scene with the three roles): SENDER top left (170 130), RECEIVER top right (1750 130), SNOOP bottom centre (960 960).
+wpm 160
+board dark
+
+# ================= PART 1 · ENCRYPTION TODAY =================
+
+scene "S01 Record now, read later" font hand bg plain hold 0.4
+mark "hook"
+say "Somebody could be copying your encrypted messages right now. They can't read them. Yet."
+# DIRECTOR: your chats get locked into the 91 padlock, then a copy of the locked bundle peels off into a red "stored" box.
+icon you person at 170 330 size 150 dur 0.4
+# R4: "OTP" read as regional → "login code".
+text b1 "login code 4417" at 520 200 size 60 font mono dur 0.3
++ text b2 "salary" at 520 330 size 60 dur 0.3
++ text b3 "medical report" at 520 460 size 60 dur 0.3
+box bb1 around b1 pad 16 dur 0.25
++ box bb2 around b2 pad 16 dur 0.25
++ box bb3 around b3 pad 16 dur 0.25
+icon lk lock at 1000 330 size 170 color blueprint dur 0.5
+text lkt "? × ? = 91" below lk size 56 font mono color blueprint gap 16 dur 0.4
+arrow a1 from bb1 to lk dur 0.4
++ arrow a2 from bb2 to lk dur 0.4
++ arrow a3 from bb3 to lk dur 0.4
+box st at 1560 340 440 320 color red dashed dur 0.4
++ text stt "stored: 2026" at 1560 230 size 60 color red dur 0.4
+icon lk2 lock at 1000 330 size 120 color blueprint dur 0.3
+move lk2 to 1560 380 dur 0.4
++ arrow cp from lk to st dashed color red dur 0.3
+# CUT2 TIMING: the build before the beat is ~3.4 s, so the beat is armed before "Yet." (Space is ignored while drawing).
+# SYNC: press Space on "Yet." The clock and the unknown year land on it.
+beat
+icon clk clock at 1560 690 size 130 color red dur 0.5
+text yr "20??" right-of clk size 90 color red gap 30 dur 0.4
+# CUT2 DIRECTOR: "read later": in 20?? the stored copy short-circuits open (glitch + sparks, NOT a zap: S07 keeps the only zap).
+glitch lk2 out dur 0.5
++ sparks at 1560 380 color red n 10 size 160 dur 0.5
+icon lk2o unlock at 1560 380 size 120 color red dur 0.3
+say "And this month, governments and AI labs said: change the locks, sooner."
+shake lk
+text cl "Dec 2026: change the locks, sooner" at 620 700 size 60 dur 1.6
+underline cl color spark
+shake clk
+# CUT2 (marketing): the pencil promise folded into the hook, so it lands inside the first 15 s (S03's "My promise" line is cut).
+say "So, did AI just break encryption? And by the end, you'll lock a secret yourself, with a pencil."
+text ttl "Did AI break encryption?" at 960 900 size 110 dur 1.6
+underline ttl color spark
+wait 1.2
+text pc "by the end: you lock a secret with a pencil" at 960 1005 size 56 color gray dur 1.6
+
+scene "S02 Welcome back" bg plain hold 0.4 transition cut
+say "Hey guys, I'm [Name]. Welcome back to First Principles Engineer."
+# CALLBACK: video 1's monogram only, not the full ident rebuild.
+lockup m monogram at 960 520 size 260
+sweep m
+
+scene "S03 The short answer" font hand bg plain hold 0.4
+# R4: the deleted scorecard's essentials live here (notes 2, 11, 12). Dated, hedged, no India items.
+say "Short answer: not the way the headlines say."
+text q "Did AI break encryption?" at 960 140 size 96 dur 1.0
+text ans "Not the way the headlines say." at 960 250 size 72 color green dur 1.2
+say "In early December, US agencies said AI had solved math problems that matter for cryptography."
+arrow rl from 260,420 to 1660,420 color gray dur 0.5
+text r2 "2 Dec" at 560 370 size 56 font mono color gray dur 0.3
++ circle rd2 at 560 420 10 color gray dur 0.3
+text c1 "US agencies: AI solved\ncrypto-relevant math" at 560 530 size 56 dur 1.4
+say "Then Anthropic and OpenAI said they'd found weaknesses in some of the internet's cryptography."
+text r5 "5 Dec" at 1360 370 size 56 font mono color gray dur 0.3
++ circle rd5 at 1360 420 10 color gray dur 0.3
+text c2 "Anthropic + OpenAI:\nweaknesses in SOME crypto" at 1360 530 size 56 dur 1.4
+say "Which ones? Not disclosed. Officials say: no immediate threat to ordinary people."
+text g1 "which one?\nnot officially disclosed" at 560 700 size 56 color gray dur 0.9
+text g2 "officials: no immediate\nthreat to you" at 1360 700 size 56 color green dur 0.9
+# R4 (board only, research N5): the browser maker's own understanding.
+text g3 "a browser maker (not told details) thinks:\nsmarter attack for normal computers, not quantum" at 960 860 size 56 color gray dur 1.3
+say "Still, everyone's rushing to new locks. To see why, let's start from zero: what does encryption do?"
+text g4 "new post-quantum locks: still trusted (NIST)" at 960 1000 size 56 color gray dur 1.1
+# SYNC: everything clears on "let's start from zero", leaving one question.
+wait 1.2
+erase q ans rl r2 rd2 c1 r5 rd5 c2 g1 g2 g3 g4
+text qq "What does encryption actually do?" at 960 540 size 90 dur 1.4
+underline qq color spark
+
+scene "S04 A secret both sides share" font hand bg plain hold 0.4
+# R4 (notes 1, 2, 19): the stage. SENDER left (pink), RECEIVER right (blue), SNOOP bottom centre (red), "the line" between them.
+say "Say a sender wants to message a receiver. He's on the left, she's on the right."
+icon sd person at 170 130 size 110 color pink dur 0.4
+text sdl "SENDER" right-of sd size 56 color pink gap 20 dur 0.4
+icon rc person at 1750 130 size 110 color blue dur 0.4
+text rcl "RECEIVER" left-of rc size 56 color blue gap 20 dur 0.4
+arrow ln from 520,140 to 1360,140 color gray dur 0.5
++ text lnl "the line" at 960 95 size 56 color gray dur 0.4
+# SYNC: "He's on the left" / "she's on the right".
+pop sd
+wait 0.6
+pop rc
+say "In between, a snoop copies everything on the line."
+icon sn person at 960 960 size 100 color red dur 0.4
+text snl "SNOOP" right-of sn size 56 color red gap 20 dur 0.4
+arrow sa from 1010,900 to 1250,170 dashed color red dur 0.4
+# DIRECTOR: a plain message travels; the snoop's copy is readable.
+text m "Meet at 6pm" at 520 450 size 64 dur 0.4
+text mc "Meet at 6pm" at 520 450 size 64 color red instant
+move m to 1420 450 dur 0.8
++ move mc to 1360 860 dur 0.8
+text rd "readable ✗" at 1360 940 size 56 color red dur 0.4
+say "So the sender scrambles his message with a secret. The snoop sees only gibberish."
+erase m
+text sec1 "secret" at 250 260 size 56 color gray dur 0.3
+type scr "Meet at 6pm → x7#qL9!k" at 700 450 size 56 font mono color gray cps 22 nocaret
+change mc "x7#qL9!k" dur 0.4
++ change rd "gibberish" dur 0.4
+shake mc
+say "The receiver knows the same secret, so she can unscramble it."
+text sec2 "secret" at 1670 260 size 56 color gray dur 0.4
+arrow ua from 1100,450 to 1330,450 color gray dur 0.3
+text mr "Meet at 6pm" at 1580 540 size 56 dur 0.6
+say "The scrambler is called AES. Think of it as a very fast safe."
+box sf at 520 680 300 170 dur 0.4
++ text sft "AES" at 460 680 size 64 font mono dur 0.3
++ circle sfd at 610 680 40 dur 0.3
+text sfc "AES = very fast safe" at 520 820 size 56 dur 0.9
+pop sf
+say "Their shared secret is the safe's combination: a long random number."
+# R4: "secret" becomes "combination" (teal = the combination only).
+change sec1 "combination" dur 0.5
++ change sec2 "combination" dur 0.5
+color sec1 teal
++ color sec2 teal
+type tg1 "7302 9918 …" at 250 330 size 56 font mono color teal cps 20 nocaret
++ type tg2 "7302 9918 …" at 1670 330 size 56 font mono color teal cps 20 nocaret
+box tb1 around tg1 pad 10 color teal dur 0.3
++ box tb2 around tg2 pad 10 color teal dur 0.3
+text nec "new every conversation" at 960 260 size 56 color gray dur 0.8
+say "The catch: they've never met."
+text qm "?" at 960 330 size 110 color red dur 0.3
+erase tb2
+box tb2d around tg2 pad 10 color teal dashed dur 0.3
+say "So how do they agree on one, while the snoop hears every word?"
+erase sa
+pop qm
+shake sn
+text ag "agree on a combination…\nwith the snoop listening?" at 1360 680 size 56 color red dur 1.2
+
+scene "S05 The padlock delivers the combination" font hand bg plain hold 0.4 keep sd sdl rc rcl sn snl ln lnl
+# R4 (notes 1, 19): the receiver makes the padlock; the sender locks the combination in a box; the receiver unlocks it.
+say "With a padlock. The receiver makes it: anyone can snap it shut, but only her key opens it."
+icon pu unlock at 1560 340 size 120 color blueprint dur 0.5
+# SYNC: "snap it shut" → the padlock closes; "only her key" → her green private key.
+wait 1.6
+erase pu
+icon pl lock at 1560 340 size 120 color blueprint dur 0.3
+pop pl
+wait 0.6
+icon rk key at 1740 340 size 90 color green dur 0.4
+text rkl "private key" at 1740 260 size 56 color green dur 0.6
+say "She hands open copies to everyone, even the snoop. Her key stays private."
+icon c1 unlock at 1560 340 size 80 color blueprint instant
++ icon c2 unlock at 1560 340 size 80 color blueprint instant
++ icon c3 unlock at 1560 340 size 80 color blueprint instant
+move c1 to 560 340 dur 0.8
++ move c2 to 1160 900 dur 0.8
++ move c3 to 960 450 dur 0.8
+text any "anyone" at 960 540 size 56 color gray dur 0.4
+pop rk
+say "The sender picks a random combination, puts it in a box, and snaps her padlock shut."
+erase any c3
+text tgc "7302 9918 …" at 330 470 size 56 font mono color teal dur 0.5
+box bx at 330 470 420 110 dur 0.4
+erase c1
+icon slk lock at 560 420 size 80 color blueprint dur 0.3
+pop slk
+group pkg tgc bx slk
+say "He sends the box. The snoop copies it, but can't open it."
+move pkg by 630 0 dur 0.7
+icon cpl lock at 1190 420 size 80 color blueprint instant
+move cpl to 1260 860 dur 0.5
+shake c2
+text cn "can lock, can't unlock" at 1390 760 size 56 color red dur 0.9
+say "The receiver opens it with her private key."
+move pkg by 480 0 dur 0.6
+move rk to 1700 470 dur 0.4
+erase slk
+icon sou unlock at 1670 420 size 80 color blueprint dur 0.3
+pop sou
+say "Now both know the combination."
+erase bx sou
+text tgs "7302 9918 …" at 330 470 size 56 font mono color teal dur 0.4
+pop tgc
++ pop tgs
+say "Why not padlock the whole message? Padlock math is slower, and only fits something short."
+erase cpl cn c2
+text pn "PADLOCK: slow,\nfits only something short" at 480 700 size 56 color blueprint dur 1.2
+text pon "→ the combination, once" at 480 820 size 56 color teal dur 1.0
+say "So the padlock delivers the combination once. The fast safe carries everything else."
+box sf at 1380 680 260 160 dur 0.4
++ text sft "AES" at 1330 680 size 60 font mono dur 0.3
++ circle sfd at 1460 680 34 dur 0.3
+text sfe "FAST: everything else" at 1380 810 size 56 dur 0.9
+pop pon
+say "That's job one: the lock. But the snoop has her padlock too."
+text j1 "job 1: LOCK" at 960 290 size 64 color blueprint dur 0.7
+underline j1 color spark
+icon sp2 lock at 1160 880 size 80 color blueprint dur 0.3
+pop sp2
+say "So what stops the snoop sending a fake message, pretending to be the sender?"
+text fk "from: SENDER?" at 640 985 size 56 color red dur 0.8
+text fkq "?" at 820 900 size 90 color red dur 0.3
+shake fk
+
+scene "S06 The seal: who sent it, and was it changed?" font hand bg plain hold 0.4 keep sd sdl rc rcl sn snl ln lnl
+# R4 (notes 3, 19): the roles flip. The SENDER holds the secret (his ring); he signs, the receiver verifies, the snoop can check but can't forge.
+say "A seal. This time, the roles flip: the sender owns the secret."
+text flip "this time: SENDER holds the secret" at 960 260 size 56 color green dur 1.1
+arrow fla from 1500,320 to 420,320 color green dur 0.6
+pop sd
+say "Think of a wax seal. Only the sender has the ring. Everyone knows its pattern."
+circle rg at 250 460 46 color green dur 0.4
++ icon rgk key at 250 460 size 50 color green dur 0.4
+text rgl "private: the ring" at 400 560 size 56 color green dur 0.7
+# SYNC: "Everyone knows its pattern": the public pattern card is copied to the receiver and the snoop.
+wait 0.8
+box pc at 600 460 130 130 color violet dur 0.3
++ circle pcc at 600 460 40 color violet dur 0.3
+text pcl "public pattern" at 600 360 size 56 color violet dur 0.6
+box pr at 600 460 130 130 color violet instant
++ box ps at 600 460 130 130 color violet instant
+move pr to 1600 460 dur 0.7
++ move ps to 1120 870 dur 0.7
+say "The ring is his private key. A digital seal is also made from the message's exact words."
+change rgl "the ring = private key" dur 0.6
+text lt "Meet at 6pm" at 330 700 size 64 dur 0.7
+box ltb around lt pad 18 dur 0.3
+# DIRECTOR: the letter's words flow into the seal outline: the seal depends on this message.
+circle so at 650 700 50 color violet dashed dur 0.3
+text lw "Meet at 6pm" at 330 700 size 64 color violet instant
+move lw to 650 700 dur 0.7
+erase lw
+say "The sender signs: he makes a seal for this one message. That's called a signature."
+erase so
+circle ss at 650 700 50 color violet dur 0.4
++ icon ssc check at 650 700 size 56 color violet dur 0.4
+pop ss
+text sgn "SIGN (sender)" at 330 580 size 56 color pink dur 0.6
+text sgl "signature = this message's seal" at 480 820 size 56 color violet dur 1.2
+say "The receiver verifies: the seal fits his public pattern, so it's really from him."
+erase sgn sgl rgl
+group lts lt ltb ss ssc
+move lts by 900 0 dur 0.8
+arrow vf from pr to 1550,700 dashed color violet dur 0.4
+icon vok check at 1750 610 size 70 color green dur 0.4
+text vfl "VERIFY (receiver)" at 1450 830 size 56 color blue dur 0.8
+say "If anyone changes one letter on the way, the seal no longer fits."
+text lc "Meet at 6pm" at 1230 700 size 56 color red instant
+move lc to 1500 960 dur 0.5
+change lc "Meet at 7pm" dur 0.4
+circle bad at 1700 960 34 color red dur 0.3
+cross bad
+text bdl "doesn't fit" at 1460 1030 size 56 color red dur 0.5
+say "The snoop can check seals too, but can't make one. No ring."
+text nr "no ring ✗" at 660 960 size 56 color red dur 0.6
+shake sn
+say "Both need a public part, and a private secret nobody can work out from it. How?"
+erase flip fla rg rgk pc pcc pcl pr ps lts vf vok vfl lc bad bdl nr
+text cl1 "LOCK: receiver's secret\nsender locks,\nreceiver unlocks" at 520 520 size 56 color blueprint dur 1.2
++ text cl2 "SEAL: sender's secret\nsender signs,\nreceiver verifies" at 1400 520 size 56 color violet dur 1.2
+text how "public part + private secret: how?" at 960 760 size 64 dur 1.4
+underline how color spark
+
+scene "S07 A padlock made of 91, and elliptic curves" font hand bg grid hold 0.4 keep rc rcl
+# R4 (notes 8, 12): the one-way puzzle, the receiver's 91 padlock, and (new) a picture for elliptic curves.
+say "With a puzzle that's easy one way, hard the other. Try this: 7 times 13?"
+text pz "easy one way, hard the other" at 760 90 size 56 color gray dur 1.0
+# SYNC: the sum lands on "7 times 13?".
+wait 2.0
+text fw "7 × 13 = ?" at 480 230 size 90 font mono dur 0.8
+say "Easy: 91. Now backwards: 91 is what times what? That's called factoring."
+change fw "7 × 13 = 91" dur 0.5
+color fw green
+arrow ez from 760,230 to 960,230 color green dur 0.3
+text bw "91 = ? × ?" at 1250 230 size 90 font mono color red dur 0.7
+arrow hd from 1000,300 to 760,300 bend 30 dashed color red dur 0.4
+text fc "factoring" at 1250 345 size 64 dur 0.6
+underline fc color spark
+say "So the receiver publishes 91 as her padlock, and keeps 7 and 13 as her private key."
+icon lk lock at 1500 490 size 110 color blueprint dur 0.4
+text pub "PUBLIC padlock: 91" at 1450 590 size 56 font mono color blueprint dur 0.8
+# SYNC: the private key lands on "keeps 7 and 13".
+wait 1.0
+text prv "PRIVATE key: 7, 13" at 1450 660 size 56 font mono color green dur 0.8
+pop prv
+say "Make it about 600 digits long, and that's RSA."
+type strip "2519590847565789349402718324…" at 620 470 size 56 font mono color blueprint cps 30 nocaret
+text rsa "RSA: about 600 digits" at 620 545 size 56 color blueprint dur 0.8
+say "The other big padlock, elliptic curves, uses a different one-way puzzle."
+text ect "elliptic curves" at 520 660 size 64 color blueprint dur 0.8
+line e1 from 150,970 to 250,870 color blueprint weight 4 dur 0.12
+line e2 from 250,870 to 380,800 color blueprint weight 4 dur 0.12
+line e3 from 380,800 to 550,770 color blueprint weight 4 dur 0.12
+line e4 from 550,770 to 720,800 color blueprint weight 4 dur 0.12
+line e5 from 720,800 to 850,870 color blueprint weight 4 dur 0.12
+line e6 from 850,870 to 950,970 color blueprint weight 4 dur 0.12
+say "Hop along a special curve a gigantic number of times: easy, with shortcuts."
+# DIRECTOR: the start dot hops along the curve; the hop count runs up to a 78-digit number.
+text st0 "●" at 250 870 size 56 dur 0.2
+arrow h1 from 250,860 to 540,760 bend -40 color blueprint dur 0.3
+arrow h2 from 560,760 to 840,860 bend -40 color blueprint dur 0.3
+arrow h3 from 840,860 to 400,795 bend 60 color blueprint dur 0.3
+text en0 "●" at 380 800 size 56 color blueprint dur 0.2
+text hc "≈ 10^77 hops\n(a 78-digit number)" at 1350 775 size 56 color gray dur 1.0
+text hsc "(shortcut: doubling)" at 1350 885 size 56 color gray dur 0.7
+text hez "hopping: easy ✓" at 1350 965 size 56 color green dur 0.6
+say "Count the hops from the landing spot: hard. That hop count is the private key."
+erase h1 h2 h3
+text hq "?" at 700 730 size 90 color red dur 0.3
+change hc "how many hops?\n= hard ✗" dur 0.6
+color hc red
+# SYNC: "That hop count is the private key".
+wait 1.0
+change hez "private key = the hop count" dur 0.8
+say "At real sizes, no published method on a normal computer cracks either padlock in reasonable time. So what could?"
+erase hsc hez
+text nrt "normal computer:\nno reasonable time ✗" at 1350 935 size 56 color red dur 1.0
+shake lk
+shake hq
+
+# ================= PART 2 · QUANTUM =================
+
+scene "S08 Normal computers vs quantum computers" font hand bg dots hold 0.4
+# R4 (note 4): start from what a normal computer does, then what a quantum computer is NOT, then waves.
+say "A quantum computer, maybe. But first: what does a normal computer do?"
+box lp at 420 230 300 170 dur 0.4
++ line lpb from 260,325 to 580,325 weight 6 dur 0.4
+text lpt "normal computer" at 420 95 size 56 dur 0.7
+say "It follows steps, one at a time, billions a second."
+text stp "one step at a time,\nbillions a second" at 420 430 size 56 color gray dur 1.0
+say "To factor 91 by trying: 2? No. 3? No. Keep going… 7? Yes."
+# SYNC: each try is crossed as it is said.
+text dd2 "2" at 170 580 size 72 font mono dur 0.15
+cross dd2
+text dd3 "3" at 270 580 size 72 font mono dur 0.15
+cross dd3
+text dd4 "4" at 370 580 size 72 font mono dur 0.15
++ text dd5 "5" at 470 580 size 72 font mono dur 0.15
++ text dd6 "6" at 570 580 size 72 font mono dur 0.15
+cross dd4
++ cross dd5
++ cross dd6
+wait 0.4
+text dd7 "7" at 670 580 size 72 font mono color green dur 0.15
+icon dk check at 740 580 size 60 color green dur 0.3
+text deq "91 = 7 × 13 ✓" at 420 680 size 56 font mono color green dur 0.7
+say "For 600 digits, there are more tries than atoms in the universe."
+count trs from 8 to 999999999 at 420 780 size 56 color gray commas suffix " tries…" dur 1.5
+text atm "more tries than atoms\nin the universe" at 420 880 size 56 color red dur 1.0
+say "A quantum computer isn't a faster laptop. And it doesn't try every answer at once."
+text f1 "faster laptop?" at 1400 250 size 60 dur 0.6
+strike f1
+# SYNC: lands on "every answer at once".
+wait 0.8
+text f2 "tries every answer at once?" at 1400 340 size 60 dur 0.9
+strike f2
+text f3 "peek → one random result" at 1400 430 size 56 color gray dur 0.8
+say "Its real trick is waves. Think of ripples on a pond."
+circle rp1 at 1400 680 40 color gray dur 0.3
+circle rp2 at 1400 680 95 color gray dashed dur 0.3
+circle rp3 at 1400 680 150 color gray dashed dur 0.3
+say "Crest meets crest: a bigger wave. Crest meets trough: flat."
+erase f1 f2 f3 rp1 rp2 rp3
+line w1 from 980,330 to 1160,330 bend -70 weight 5 dur 0.3
++ text pl1 "+" at 1210 300 size 72 dur 0.2
+line w2 from 1260,330 to 1440,330 bend -70 weight 5 dur 0.3
++ text eq1 "=" at 1490 300 size 72 dur 0.2
+line w3 from 1540,330 to 1820,330 bend -150 color green weight 7 dur 0.4
++ text lb1 "bigger" at 1680 400 size 56 color green dur 0.4
+wait 0.4
+line w4 from 980,620 to 1160,620 bend -70 weight 5 dur 0.3
++ text pl2 "+" at 1210 610 size 72 dur 0.2
+line w5 from 1260,600 to 1440,600 bend 70 weight 5 dur 0.3
++ text eq2 "=" at 1490 610 size 72 dur 0.2
+line w6 from 1540,620 to 1820,620 color red weight 7 dur 0.4
++ text lb2 "flat" at 1680 690 size 56 color red dur 0.4
+say "In a quantum computer, answers behave like waves. Wrong answers cancel out; the right one grows."
+text wcap "wrong answers cancel\nright answer grows" at 1400 820 size 56 dur 1.0
+# DIRECTOR: the cancelled wave flinches, the right one grows.
+shake w6
+scale w3 1.15
+say "The huge speed-up needs a hidden repeating pattern, like days of the week. Factoring has one."
+erase lp lpb lpt stp dd2 dd3 dd4 dd5 dd6 dd7 dk deq trs atm
+node wd1 "Mon" at 450 420 r 26 side above size 56 dur 0.2
++ node wd2 "Tue" at 606 495 r 26 side above size 56 dur 0.2
++ node wd3 "Wed" at 645 665 r 26 side right size 56 dur 0.2
++ node wd4 "Thu" at 537 800 r 26 side below size 56 dur 0.2
++ node wd5 "Fri" at 363 800 r 26 side below size 56 dur 0.2
++ node wd6 "Sat" at 255 665 r 26 side left size 56 dur 0.2
++ node wd7 "Sun" at 294 495 r 26 side above size 56 dur 0.2
+route wd1 wd2 wd3 wd4 wd5 wd6 wd7 loop color yellow weight 6 dur 0.12 id wkr
+text fhp "factoring has a\nrepeating pattern" at 450 980 size 56 color red dur 0.9
+say "So where is the pattern hiding in 91?"
+# R4 (research S4, board only): the speed-up claim is limited to code-breaking.
+text fnt "(other quantum tricks:\nsmall speed-ups only)" at 1400 980 size 56 color gray dur 0.8
+
+scene "S09 Shor's loop trick on the 91-clock" font hand bg grid hold 0.8
+# R4 (notes 5, 8, 10): 22 breaths, one step per line. "45 × 91 + 1" is never spoken; the ×64 comes from the ring itself.
+say "On a clock. On a normal clock, 3 hours after 11 is 2. Past 12, you wrap around."
+circle ck at 620 560 200 color gray dur 0.4
+text k12 "12" at 620 400 size 56 font mono color gray dur 0.2
++ text k3 "3" at 780 560 size 56 font mono color gray dur 0.2
++ text k6 "6" at 620 720 size 56 font mono color gray dur 0.2
++ text k9 "9" at 460 560 size 56 font mono color gray dur 0.2
+# DIRECTOR: the hand starts at 11 and sweeps 12 → 1 → 2, wrapping past the top.
+arrow hh from 620,560 to 540,421 color ink dur 0.3
+wait 0.8
+erase hh
+arrow hh1 from 620,560 to 620,420 color ink dur 0.2
+erase hh1
+arrow hh2 from 620,560 to 700,421 color ink dur 0.2
+erase hh2
+arrow hh3 from 620,560 to 759,480 color green dur 0.2
+text cs "11 + 3 → 2" at 1400 560 size 72 font mono color gray dur 0.8
+say "Now picture a clock with 91 marks. Past 91, wrap around: just take away 91."
+erase ck k12 k3 k6 k9 hh3 cs
+circle ck91 at 620 580 330 color gray dashed dur 0.5
+text ctr "a clock with\n91 marks" at 620 580 size 56 color gray dur 0.8
+text r1 "past 91? take away 91" at 1460 140 size 56 color gray dur 0.9
+say "Pick a number, say 2. Start at 1 and keep doubling: 1, 2, 4, 8, 16, 32, 64."
+text stn "start number: 2" at 200 110 size 56 color gray dur 0.6
+# SYNC: one node per spoken number.
+wait 1.6
+node n0 at 620 250 r 46 dur 0.1
++ text v0 "1" at 620 250 size 56 font mono dur 0.1
+node n1 at 785 294 r 46 dur 0.1
++ text v1 "2" at 785 294 size 56 font mono dur 0.1
+edge n0 n1 color gray dur 0.1
+node n2 at 906 415 r 46 dur 0.1
++ text v2 "4" at 906 415 size 56 font mono dur 0.1
+edge n1 n2 color gray dur 0.1
+node n3 at 950 580 r 46 dur 0.1
++ text v3 "8" at 950 580 size 56 font mono dur 0.1
+edge n2 n3 color gray dur 0.1
+node n4 at 906 745 r 46 dur 0.1
++ text v4 "16" at 906 745 size 56 font mono dur 0.1
+edge n3 n4 color gray dur 0.1
+node n5 at 785 866 r 46 dur 0.1
++ text v5 "32" at 785 866 size 56 font mono dur 0.1
+edge n4 n5 color gray dur 0.1
+node n6 at 620 910 r 46 dur 0.1
++ text v6 "64" at 620 910 size 56 font mono dur 0.1
+edge n5 n6 color gray dur 0.1
+say "Next is 128. That's past 91, so wrap: 128 minus 91 is 37."
+# SYNC: the doubling goes past the top on "past 91", then the wrap sum and 37.
+pop n0
+wait 1.0
+text wr "128 − 91 = 37" at 1460 215 size 56 font mono color gray dur 0.8
+node n7 at 455 866 r 46 dur 0.2
++ text v7 "37" at 455 866 size 56 font mono dur 0.2
+edge n6 n7 color gray dur 0.15
+pop n7
+say "Keep going: 74, 57, 23, 46. Double 46: 92. Wrap, and it's back to 1."
+node n8 at 334 745 r 46 dur 0.1
++ text v8 "74" at 334 745 size 56 font mono dur 0.1
+edge n7 n8 color gray dur 0.1
+node n9 at 290 580 r 46 dur 0.1
++ text v9 "57" at 290 580 size 56 font mono dur 0.1
+edge n8 n9 color gray dur 0.1
+node n10 at 334 415 r 46 dur 0.1
++ text v10 "23" at 334 415 size 56 font mono dur 0.1
+edge n9 n10 color gray dur 0.1
+node n11 at 455 294 r 46 dur 0.1
++ text v11 "46" at 455 294 size 56 font mono dur 0.1
+edge n10 n11 color gray dur 0.1
+wait 0.6
+change wr "92 − 91 = 1" dur 0.5
+edge n11 n0 color green dur 0.4
+pop n0
+say "Twelve steps, then it repeats forever. That loop is the hidden pattern."
+change ctr "12 steps,\nthen repeat" dur 0.6
+route n0 n1 n2 n3 n4 n5 n6 n7 n8 n9 n10 n11 loop color yellow weight 6 dur 0.1 id lp1
+text lpp "the loop = the hidden pattern" at 1460 300 size 56 color green dur 1.0
+say "Now look halfway round: step six, 64."
+highlight v6 color yellow
+pop n6
+say "Six more doublings take 64 back to 1. And doubling six times means multiplying by 64."
+# DIRECTOR: the six doublings from 64 back to 1 are traced on the ring itself.
+route n6 n7 n8 n9 n10 n11 n0 color green weight 8 dur 0.2 id six
+text x64 "×2 ×2 ×2 ×2 ×2 ×2 = ×64" at 1460 385 size 56 font mono dur 1.2
+say "So on this clock, 64 times 64 lands exactly on 1."
+text r3 "64 × 64 → lands on 1" at 1460 470 size 56 color green dur 1.0
+pop n0
+say "Let's check. 64 times 64 is 4,096. Keep taking away 91, and exactly 1 is left."
+# R4: the right column restarts from the top for the check.
+erase r1 wr lpp x64 r3
+text r4 "64 × 64 = 4,096" at 1460 140 size 56 font mono dur 0.8
+# SYNC: "exactly 1 is left".
+wait 1.2
+text r5 "take away 91s → 1 left" at 1460 215 size 56 dur 0.9
+text r5g "(4,096 = 45 × 91 + 1)" at 1460 290 size 56 color gray dur 0.8
+say "So 4,095, one less, is made of 91s and nothing else."
+text r6 "4,095 = all 91s" at 1460 370 size 56 color green dur 0.8
+say "Now a neat fact: a number times itself, minus 1, equals one below times one above."
+text r7 "number × itself − 1 =\none below × one above" at 1460 480 size 56 dur 1.4
+say "Try 5. 5 times 5 is 25. 4 times 6 is 24. One less."
+text r8 "5×5 = 25 · 4×6 = 24" at 1460 590 size 56 font mono color gray dur 0.9
+box r8b around r8 pad 10 color gray dur 0.3
+say "So 64 times 64, minus 1, that's 4,095, is also 63 times 65."
+text r9 "64×64 − 1 = 63×65" at 1460 680 size 56 font mono dur 0.9
+text nb "63 ← 64 → 65" at 620 1010 size 56 font mono dur 0.7
+say "So the two numbers that make 91 must be hiding in 63 and 65."
+highlight r9 color yellow
+icon l91 lock at 1780 800 size 100 color blueprint dur 0.4
+say "And they are: 63 and 91 share a 7. 65 and 91 share a 13. Padlock open."
+text r10 "63 & 91 share 7\n65 & 91 share 13" at 1460 800 size 56 color green dur 1.2
+# SYNC: press Space on "Padlock open." The only zap in the video.
+beat
+mark "91 opens"
+zap l91
+erase l91
+icon u91 unlock at 1780 800 size 100 color red dur 0.4
+say "Spotting a shared piece is quick, even at 600 digits. The hard part is finding the loop."
+erase r4 r5 r5g r6 r7 r8 r8b r9 r10 u91
+text sp1 "shared piece: quick,\neven at 600 digits" at 1460 170 size 56 color gray dur 1.0
+text sp2 "finding the loop: the hard part" at 1460 300 size 56 color red dur 1.0
+say "For a 600-digit padlock, the loop is astronomically long. No known method on a normal computer finds it in time."
+# DIRECTOR: the 91-ring gives way to a far longer dotted loop.
+erase stn nb ctr ck91 n0 n1 n2 n3 n4 n5 n6 n7 n8 n9 n10 n11 v0 v1 v2 v3 v4 v5 v6 v7 v8 v9 v10 v11 n0-n1 n1-n2 n2-n3 n3-n4 n4-n5 n5-n6 n6-n7 n7-n8 n8-n9 n9-n10 n10-n11 n11-n0 lp1 six
+text sm91 "91: a 12-step loop" at 330 300 size 56 color gray dur 0.6
+circle lng at 800 620 260 color gray dashed dur 0.8
+text lngt "600 digits:\nloop astronomically\nlong" at 800 620 size 56 color gray dur 1.1
+say "But a quantum computer's waves can: wrong loop lengths cancel, the right one grows."
+line qw1 from 1120,520 to 1340,520 bend -90 color green weight 6 dur 0.4
++ text qw1t "right loop: grows" at 1600 500 size 56 color green dur 0.6
+line qw2 from 1120,640 to 1340,640 color red weight 6 dur 0.4
++ text qw2t "wrong: cancel" at 1600 640 size 56 color red dur 0.6
+say "This loop-finding recipe is Shor's algorithm, from 1994. It's the quantum threat to today's padlocks."
+text shr "SHOR'S ALGORITHM (1994) = find the loop" at 960 920 size 72 dur 1.4
+underline shr color spark
+text alg "algorithm = recipe" at 960 1005 size 56 color gray dur 0.6
+say "Elliptic-curve hops hide a loop too. So Shor's algorithm breaks that padlock as well."
+erase qw1 qw1t qw2 qw2t
+text ecl "elliptic curves" at 1500 470 size 56 color blueprint dur 0.6
+circle ehl at 1500 650 120 color blueprint dashed dur 0.6
+icon elk lock at 1500 650 size 90 color blueprint dur 0.4
+cross elk
+say "So does a quantum computer that big exist yet?"
+# R4 (board only): the honest footnote about real Shor.
+change alg "(real Shor picks a random start, and retries if unlucky)" dur 1.2
+
+scene "S10 How close is Q-Day?" font hand bg plain hold 0.4
+# R4 (note 9): context first: bits → qubits → fragile → bundling → why the count is huge; only then the numbers.
+say "Not yet. As of December 2026, no quantum computer has broken a real RSA padlock."
+text h "Dec 2026: no real RSA padlock broken" at 1000 90 size 64 dur 1.6
+icon hc check left-of h size 70 color green gap 24 dur 0.4
+say "Why? Normal computers store bits: tiny switches, off is 0, on is 1."
+box swb at 360 280 140 90 dur 0.3
++ text swt "0" at 360 280 size 64 font mono dur 0.2
+text swl "bit = a switch" at 360 390 size 56 dur 0.7
+# SYNC: "off is 0, on is 1".
+wait 1.0
+change swt "1" dur 0.2
+color swt green
+say "Quantum computers use qubits: switches that carry those waves."
+circle qb at 800 280 50 dur 0.4
+line qbw from 770,280 to 830,280 bend -30 color green weight 4 dur 0.3
+text qbl "qubit" at 800 390 size 56 dur 0.5
+say "But qubits are fragile. A little heat or vibration, and they slip up."
+shake qb
++ sparks at 800 280 color gray n 8 size 140 dur 0.6
+text frg "fragile: slips up" at 800 460 size 56 color gray dur 0.8
+shake qb
+say "So engineers bundle many slippy qubits to act as one steady one. That takes lots of qubits."
+circle b1 at 1180 230 16 dur 0.1
++ circle b2 at 1230 230 16 dur 0.1
++ circle b3 at 1280 230 16 dur 0.1
++ circle b4 at 1180 280 16 dur 0.1
++ circle b5 at 1230 280 16 dur 0.1
++ circle b6 at 1280 280 16 dur 0.1
++ circle b7 at 1180 330 16 dur 0.1
++ circle b8 at 1230 330 16 dur 0.1
++ circle b9 at 1280 330 16 dur 0.1
+group bq b1 b2 b3 b4 b5 b6 b7 b8 b9
+shake bq
+move bq to 1560 280 dur 0.7
+erase bq
+box sq at 1560 280 110 110 color green dur 0.3
++ circle sqc at 1560 280 30 color green dur 0.3
+text sql "1 steady qubit" at 1560 390 size 56 color green dur 0.7
+say "Today's best machines have about a hundred high-quality qubits, before any bundling."
+box gb at 960 640 1500 60 dur 0.5
+box gf at 240 640 60 60 fill blueprint solid dur 0.3
+text gt "today: ~100 high-quality qubits\n(before bundling)" at 560 530 size 56 color blueprint dur 1.3
+say "Breaking RSA would need under a million, running for under a week."
+line gm from 1710,590 to 1710,690 color red weight 6 dur 0.3
+text gc "under 1,000,000 qubits" at 1300 750 size 56 color red dur 1.0  # R4 research S3
+text gw "running for under a week" at 1300 815 size 56 color red dur 0.8
+text g19 "(2019 estimate: 20 million)" at 560 750 size 56 color gray dur 0.7
+say "The day such a machine arrives is called Q-Day. Experts call it quite possible within ten years."
+icon qc clock at 220 930 size 90 color red dur 0.4
++ text qdt "Q-Day?" at 410 930 size 72 color red dur 0.5
+# SYNC: lands on "Experts call it…".
+wait 1.6
+text qx "quite possible within 10 years\n(expert survey)" at 1200 940 size 56 color gray dur 1.1
+say "Meanwhile, snoops copy locked boxes today, to open on Q-Day. America's NSA says it's already happening."
+# CALLBACK: S01's red "stored" box returns with its new name.
+erase swb swt swl qb qbw qbl frg sq sqc sql gb gf gt gm gc gw g19 qx
+box st at 520 400 520 300 color red dashed dur 0.5
+text stt "harvest now,\ndecrypt later" at 520 330 size 64 color red dur 0.9
+icon sl lock at 520 470 size 100 color blueprint dur 0.4
+arrow sq2 from 420,560 to 260,860 dashed color red dur 0.4
+text nsa "NSA: already happening" at 520 620 size 56 color gray dur 0.8
+say "Shor's trick doesn't hurt the fast AES safe. But the padlocks must be replaced. With what?"
+box sf at 1400 360 260 170 dur 0.4
++ text sft "AES" at 1350 360 size 60 font mono dur 0.3
++ circle sfd at 1480 360 36 dur 0.3
+icon sfc check right-of sf size 80 color green gap 20 dur 0.4
+text nl "no loop for Shor to find" at 1400 510 size 56 color gray dur 0.8
+icon rpl lock at 1250 680 size 90 color blueprint dur 0.3
+text rpt "padlocks: replace" at 1500 680 size 56 color red dur 0.7
+shake rpl
+
+# ================= PART 3 · POST-QUANTUM CRYPTO, THE PUSH, AND AI LABS =================
+
+scene "S11 New padlocks, and the great swap" font hand bg plain hold 0.4
+# R4 (notes 2, 11, 12): cut 4's S09 + S10, plus the AI-labs fact from the deleted scorecard. No India chips.
+say "With new padlocks and seals, built on a puzzle where Shor's loop trick doesn't work."
+text t1 "new padlocks & seals" at 960 110 size 72 dur 1.0
+text t2 "a puzzle where Shor's loop trick doesn't work" at 960 200 size 56 color gray dur 1.4
+say "This is called post-quantum cryptography: ordinary math, on ordinary chips."
+text pqc "post-quantum cryptography" at 960 300 size 64 dur 1.1
+underline pqc color spark
+text qcx "quantum computer" at 560 400 size 56 dur 0.6
+strike qcx
+text orm "ordinary math, ordinary chips" at 1300 400 size 56 color green dur 0.9
+say "After a worldwide contest, NIST, the US standards body, published the winners in August 2024."
+arrow tl from 160,540 to 1780,540 dur 0.6
+icon p1 pin at 360 495 size 60 color gray dur 0.2
++ text tl1 "2016 contest" at 360 600 size 56 dur 0.5
+icon p2 pin at 900 495 size 60 color gray dur 0.2
++ text tl2 "2022 picks" at 900 600 size 56 dur 0.5
+# SYNC: the last pin lands on "August 2024".
+wait 1.2
+icon p3 pin at 1450 495 size 60 color gray dur 0.2
++ text tl3 "Aug 2024: standards" at 1450 600 size 56 dur 0.7
+pop p3
+# R4 (board only, editor E24): the hybrid fact that is no longer spoken.
+text hyb "today: old + new padlock together (Chrome · Signal · iMessage)" at 960 880 size 56 color gray dur 1.4
+say "One padlock: ML-KEM. Two seals: ML-DSA and SLH-DSA."
+text c1 "PADLOCK: ML-KEM" at 400 720 size 56 font mono color blueprint dur 0.5
+box cb1 around c1 pad 14 color blueprint dur 0.2
+text c2 "SEAL: ML-DSA" at 960 720 size 56 font mono color violet dur 0.4
++ text c3 "SEAL: SLH-DSA" at 1500 720 size 56 font mono color violet dur 0.4
+box cb2 around c2 pad 14 color violet dur 0.2
++ box cb3 around c3 pad 14 color violet dur 0.2
+say "December's AI news adds urgency: Anthropic and OpenAI are switching their own systems by mid-2027."
+# R4 (board only): the deadlines, dated and hedged.
+text dl "US: old padlocks phased out after 2030, disallowed after 2035" at 960 950 size 56 color gray dur 1.6
+text lab "Anthropic + OpenAI: own systems post-quantum by mid-2027" at 960 1020 size 56 color red dur 1.6
+say "And the strangest part? The new padlock adds mistakes on purpose. Let's build one, with a pencil."
+erase t2 qcx orm tl p1 tl1 p2 tl2 p3 tl3 hyb c1 cb1 c2 cb2 c3 cb3 dl lab
+# SYNC: "mistakes on purpose".
+wait 1.2
+text mop "mistakes on purpose?" at 960 540 size 90 font script color spark dur 1.0
+shake mop
+text bld "let's build one, with a pencil" at 960 680 size 56 color gray dur 1.0
+
+# ================= PART 4 · THE HEART: PADLOCK AND SEAL FROM FIRST PRINCIPLES =================
+
+scene "S12 The receiver's toy padlock: two clean clues" font hand bg plain hold 0.8 transition wipe
+# R4 (notes 12, 13, 19): no names, no thali. The receiver makes the padlock; the snoop works on the left, labelled.
+say "Pencil ready? The receiver makes the padlock. She picks two secret numbers: x is 2, y is 3."
+icon sd person at 170 130 size 110 color pink dur 0.3
++ icon rc person at 1750 130 size 110 color blue dur 0.3
++ icon sn person at 960 960 size 100 color red dur 0.3
+text sdl "SENDER" right-of sd size 56 color pink gap 20 dur 0.3
++ text rcl "RECEIVER" left-of rc size 56 color blue gap 20 dur 0.3
++ text snl "SNOOP" right-of sn size 56 color red gap 20 dur 0.3
+pop rc
+box pv at 1600 440 480 200 color green dur 0.4
+text pvt "PRIVATE key" at 1600 385 size 56 color green dur 0.5
+# SYNC: "x is 2, y is 3".
+wait 1.6
+text key "x = 2, y = 3" at 1600 475 size 56 font mono color green dur 0.7
+say "That's her private key. Her padlock is clues about x and y, public for anyone."
+pop key
+box pb at 950 590 720 360 color blueprint dur 0.5
++ text pbt "PUBLIC: receiver's padlock" at 950 380 size 56 color blueprint dur 0.8
+arrow ps from 590,480 to 300,220 dashed color blueprint dur 0.4
++ arrow pn from 950,770 to 950,900 dashed color blueprint dur 0.4
+text any "anyone" at 1080 850 size 56 color gray dur 0.4
+say "Clue one: x plus 2y is 8. Clue two: 3x plus y is 9."
+text e1 "clue 1: x + 2y = 8" at 930 500 size 56 font mono dur 0.8
+# SYNC: clue two on "Clue two".
+wait 0.9
+text e2 "clue 2: 3x + y = 9" at 930 600 size 56 font mono dur 0.8
+say "But the snoop reads them too. And school algebra cracks them."
+pop sn
+text swh "snoop's working:" at 300 560 size 56 color red dur 0.6
+arrow swa from 900,950 to 480,890 dashed color red dur 0.4
+say "The snoop triples clue one: 3x plus 6y is 24. Takes away clue two: 5y is 15."
+text w1 "3x + 6y = 24" at 310 640 size 56 font mono color red dur 0.6
+# SYNC: "Takes away clue two".
+wait 1.4
+text w2 "− (3x + y = 9)" at 310 710 size 56 font mono color red dur 0.6
+line wl from 80,750 to 500,750 color red dur 0.2
+text w3 "5y = 15" at 310 800 size 56 font mono color red dur 0.5
+say "So y is 3, and x is 2. Clean clues leak her private key."
+text w4 "y = 3, x = 2" at 310 880 size 56 font mono color red dur 0.6
+# R4: a 2 s hold after "x is 2" (script VISUAL), then the stamp.
+wait 1.2
+text lks "leaked!" at 1600 610 size 72 font marker color red dur 0.4
+box lksb around lks pad 10 color red dur 0.2
+shake lks
+say "So how can she publish clues without leaking it?"
+pop pb
+shake pbt
+
+scene "S13 Add a smudge" font hand bg plain hold 0.8 keep sd sdl rc rcl sn snl pv pvt key pb pbt e1 e2
+# R4 (note 13): the receiver smudges her own clues; only she knows the nudges.
+say "The receiver smudges them, on purpose. Each answer gets nudged: up 1, down 1, or left alone."
+pop rc
+text nd "nudge: +1 · −1 · 0" at 950 850 size 56 color spark dur 0.9
+shake nd
+say "Clue one now says about 9. Clue two, about 10. She adds a third: 2x plus 2y, about 10."
+change e1 "clue 1: x + 2y ≈ 9" dur 0.5
+text s1 "~" right-of e1 size 80 color spark gap 14 dur 0.2
+shake s1
+wait 0.6
+change e2 "clue 2: 3x + y ≈ 10" dur 0.5
+text s2 "~" right-of e2 size 80 color spark gap 14 dur 0.2
+wait 0.6
+text e3 "clue 3: 2x + 2y ≈ 10" at 930 700 size 56 font mono dur 0.7
+text s3 "~" right-of e3 size 80 color spark gap 14 dur 0.2
+say "Only she knows the nudges. Now the snoop's algebra gives ugly fractions that don't fit all three."
+text nk "her nudges:\n+1, +1, 0" at 1600 640 size 56 color spark dur 0.8
+text swh "snoop's working:" at 300 560 size 56 color red dur 0.5
+text f1 "x = 11/5\ny = 17/5" at 290 680 size 56 font mono color red dur 0.8
+text f2 "3rd: 11.2 ≠ 10 ✗" at 290 820 size 56 color red dur 0.8
+shake f2
+say "Mathematicians call this Learning With Errors."
+erase nd
+text lwe "Learning With Errors" at 950 850 size 64 dur 1.0
+underline lwe color spark
+say "The sender takes her padlock: the three smudged clues. How does he lock something with it?"
+# R4 (board only): the recap the voice no longer says.
+text rr "real padlocks:\nhundreds of clues" at 1600 800 size 56 color gray dur 0.9
+arrow tk from 500,450 to 300,220 color pink dur 0.5
+pop sd
+shake sd
+
+scene "S14 What a bit is, and how the sender locks one" font hand bg plain hold 0.8 keep sd sdl rc rcl sn snl
+# R4 (note 14): first the bit (switches, the letter A, the 256-bit combination), then three named steps, the sender doing each one.
+say "First: what does the sender lock? A bit."
+text bq "a bit?" at 960 330 size 100 dur 0.8
+pop sd
+say "Remember those tiny switches inside a computer, each 0 or 1? Each switch is one bit."
+# CALLBACK: S10's switch.
+box sw at 960 520 120 80 dur 0.3
++ text swt "0" at 960 520 size 60 font mono dur 0.2
+wait 1.0
+change swt "1" dur 0.2
+color swt green
+text swl "1 switch = 1 bit" at 960 630 size 56 color gray dur 0.8
+say "A letter is eight bits. Capital A is zero, one, five zeros, then one."
+erase bq sw swt swl
+text la "A" at 960 300 size 160 dur 0.5
+box ab1 at 645 520 70 70 dur 0.1
++ box ab2 at 735 520 70 70 dur 0.1
++ box ab3 at 825 520 70 70 dur 0.1
++ box ab4 at 915 520 70 70 dur 0.1
++ box ab5 at 1005 520 70 70 dur 0.1
++ box ab6 at 1095 520 70 70 dur 0.1
++ box ab7 at 1185 520 70 70 dur 0.1
++ box ab8 at 1275 520 70 70 dur 0.1
+# SYNC: the switches flick as the bits are read: 0, 1, five 0s, 1.
+wait 1.0
+text ad1 "0" at 645 520 size 56 font mono dur 0.15
+text ad2 "1" at 735 520 size 56 font mono color green dur 0.15
+text ad3 "0" at 825 520 size 56 font mono dur 0.1
++ text ad4 "0" at 915 520 size 56 font mono dur 0.1
++ text ad5 "0" at 1005 520 size 56 font mono dur 0.1
++ text ad6 "0" at 1095 520 size 56 font mono dur 0.1
++ text ad7 "0" at 1185 520 size 56 font mono dur 0.1
+text ad8 "1" at 1275 520 size 56 font mono color green dur 0.15
+text lal "letter A = 8 bits" at 960 630 size 56 color gray dur 0.7
+say "And our combination for the fast safe is just 256 bits in a row."
+type cs "0110 1001 1100 0101 … (256 bits)" at 960 760 size 56 font mono color teal cps 26 nocaret
+text csl "combination = 256 bits" at 960 840 size 56 color teal dur 0.8
+say "So if the sender can lock one bit, he can lock them all."
+text ob "0" at 437 760 size 56 font mono color teal instant
+move ob to 300 900 dur 0.6
+scale ob 1.6
+box obb around ob pad 14 color teal dur 0.3
+text obl "one bit" at 300 1000 size 56 color teal dur 0.5
+say "Step one: he secretly picks some of the receiver's clues. Say the first and the third."
+erase la ab1 ab2 ab3 ab4 ab5 ab6 ab7 ab8 ad1 ad2 ad3 ad4 ad5 ad6 ad7 ad8 lal cs csl ob obb obl
+box pb2 at 1400 560 720 330 color blueprint dur 0.4
++ text pbt2 "receiver's padlock (public)" at 1400 360 size 56 color blueprint dur 0.7
+text c1 "x + 2y ≈ 9" at 1380 470 size 56 font mono dur 0.3
++ text c2 "3x + y ≈ 10" at 1380 560 size 56 font mono dur 0.3
++ text c3 "2x + 2y ≈ 10" at 1380 650 size 56 font mono dur 0.3
+text cs1 "~" right-of c1 size 70 color spark gap 12 dur 0.2
++ text cs2 "~" right-of c2 size 70 color spark gap 12 dur 0.2
++ text cs3 "~" right-of c3 size 70 color spark gap 12 dur 0.2
+text st1 "① pick (secret)" at 290 290 size 56 color gray dur 0.5
+# SYNC: "the first and the third".
+wait 1.2
+circle cc1 around c1 color pink dur 0.3
++ circle cc3 around c3 color pink dur 0.3
+say "Step two: he adds them up, left side to left side, right side to right side."
+text st2 "② add them" at 290 360 size 56 color gray dur 0.5
+text m1 "x + 2y ≈ 9" at 1380 470 size 56 font mono color pink instant
++ text m3 "2x + 2y ≈ 10" at 1380 650 size 56 font mono color pink instant
+move m1 to 560 500 dur 0.6
++ move m3 to 560 570 dur 0.6
+line rule from 350,615 to 770,615 color pink dur 0.3
+say "x plus 2x is 3x. 2y plus 2y is 4y. 9 plus 10 is 19."
+# SYNC: the sum builds column by column, on each spoken part.
+text sx "3x" at 420 660 size 56 font mono color pink dur 0.3
+wait 1.4
+text sy "+ 4y" right-of sx size 56 font mono color pink gap 14 dur 0.3
+wait 1.4
+text se "≈ 19" right-of sy size 56 font mono color pink gap 14 dur 0.3
+say "He doesn't know x or y, and doesn't need them. He just adds what's written."
+text nxy "no x or y needed" at 560 750 size 56 color gray dur 0.8
+say "That gives a brand-new clue: 3x plus 4y is about 19. Still smudged."
+text ss "~" right-of se size 70 color spark gap 12 dur 0.2
+shake ss
+pop sx
+say "Only he knows which clues he picked. That's what keeps the snoop guessing."
+pop cc1
++ pop cc3
+text sch "his secret choice" at 1400 800 size 56 color pink dur 0.7
+shake sn
+say "Step three: the bit. For a 0, he leaves the 19 alone."
+text st3 "③ add the bit" at 290 430 size 56 color gray dur 0.5
+text b0 "bit 0: + 0 → 19" at 480 850 size 56 font mono dur 0.7
+say "For a 1, he adds a big jump of 10. That makes 29."
+text b1 "bit 1: + 10 → 29" at 480 920 size 56 font mono dur 0.7
+highlight b1 color spark
+say "Say his bit is 1. So he sends the receiver: 3x plus 4y is about 29."
+text ft "3x + 4y ≈ 29" at 1560 860 size 56 font mono color pink dur 0.7
+text fts "~" right-of ft size 70 color spark gap 12 dur 0.2
+box ftb around ft pad 14 color pink dur 0.3
+arrow fta from 820,920 to 1340,870 color pink dur 0.4
+say "To the snoop, it's just another smudged clue. Jump or no jump? No way to tell."
+text ftc "3x + 4y ≈ 29" at 1560 860 size 56 font mono color red instant
+move ftc to 1500 970 dur 0.6
+text jq "jump or no jump?" at 560 1010 size 56 color red dur 0.7
+shake sn
+say "Fair warning: with three clues, the snoop could try every choice. Real padlocks mix hundreds."
+text toy "toy: 3 clues · real: hundreds" at 1400 270 size 56 color gray dur 1.0
+box toyb around toy pad 12 color gray dashed dur 0.3
+say "So how does the receiver get the bit back?"
+pop rc
+pop ftb
+
+scene "S15 The receiver unlocks: subtract and round" font hand bg plain hold 1.0 keep sd sdl rc rcl sn snl ft fts ftb
+# R4 (notes 15, 19): the receiver subtracts and rounds. No ₹99.
+say "The receiver knows x is 2 and y is 3. That's all she needs."
+group fg ft fts ftb
+move fg to 1450 260 dur 0.6
+text pvk "PRIVATE key: x = 2, y = 3" at 1420 360 size 56 color green dur 1.0
+say "She works out 3x plus 4y cleanly: 3 times 2, plus 4 times 3. That's 18."
+text k "3·2 + 4·3 = 18" at 1420 460 size 64 font mono color green dur 1.0
+say "The sender's clue said 29. 29 minus 18 is 11."
+text d "29 − 18 = 11" at 1420 570 size 72 font mono dur 0.9
+# DIRECTOR: the sender's smudge rides down onto the 11: it's still in there.
+move fts to 1700 570 dur 0.6
+shake fts
+say "No jump would leave about 0. The jump of 10 would leave about 10."
+line nl from 160,800 to 1300,800 weight 5 dur 0.4
+line t0 from 200,775 to 200,825 weight 5 dur 0.2
++ line t10 from 1100,775 to 1100,825 weight 5 dur 0.2
++ line hw from 650,750 to 650,850 dashed color gray dur 0.2
++ text l0 "0" at 200 870 size 64 font mono dur 0.2
++ text l10 "10" at 1100 870 size 64 font mono dur 0.2
+text z0 "no jump = bit 0" at 360 720 size 56 color gray dur 0.7
+# SYNC: "The jump of 10…".
+wait 0.6
+text z1 "jump = bit 1" at 880 720 size 56 color gray dur 0.6
+say "Is 11 nearer 0, or nearer 10? Nearer 10. So the bit is 1."
+text dot "●" at 1190 800 size 56 dur 0.2
++ text dl "11" at 1210 720 size 60 font mono dur 0.2
+# SYNC: push in and snap on "Nearer 10"; the answer lands on "the bit is 1".
+wait 1.4
+zoom at 1000 800 factor 1.6 dur 0.5
+text snp "●" at 1190 800 size 56 color green instant
+move snp to 1100 800 dur 0.4
+pop snp
+text res "bit = 1" at 1420 690 size 72 color green dur 0.6
+say "The leftover 1 is just the smudge. Smudge small, jump big: rounding always wins."
+move fts to 1145 760 dur 0.6
+wait 0.3
+erase fts
+zoom reset dur 0.5
+text sb "smudge small, jump big" at 560 1000 size 60 dur 1.0
+# R4 (board only, editor B17): the bit-0 case on the same line: 19 − 18 = 1 snaps to 0.
+text d0 "●" at 290 800 size 56 color gray dur 0.2
++ text d0l "19 − 18 = 1" at 400 930 size 56 font mono color gray dur 0.4
+text s0 "●" at 290 800 size 56 color green instant
+move s0 to 200 800 dur 0.4
+say "But why can't the snoop work out x and y, and round too?"
+pop sn
+shake sn
+
+scene "S16 The snoop's puzzle: an orchard of guesses" font hand bg plain hold 1.0 keep sd sdl rc rcl sn snl
+# R4 (notes 16, 20): the lattice is built from the snoop's own guesses, so every tree means something.
+# GEOMETRY: guess (x, y) is drawn at (360 + 100x + 20y, 880 − 20x − 100y). Key (2, 3) → (620, 540). Drawn flat (footnote).
+say "Let's think like the snoop, holding the smudged clues: about 9, 10 and 10."
+group snp sn snl
+move snp by 600 0 dur 0.6
+text hd "the snoop's puzzle" at 960 230 size 64 dur 0.8
+text hld "holds: 9, 10, 10" at 1640 840 size 56 color red dur 0.8
+text hds "~" right-of hld size 70 color spark gap 10 dur 0.2
+say "The snoop can guess a key. Say x is 1 and y is 1."
+text g1 "guess:\nx = 1, y = 1" at 1640 340 size 56 color red dur 0.8
+box g1b around g1 pad 14 color red dur 0.3
+say "Plug it into the clues: 1 plus 2 is 3. 3 plus 1 is 4. 2 plus 2 is 4."
+# SYNC: one sum per spoken sum.
+wait 1.2
+text s1 "1 + 2 = 3" at 1640 480 size 56 font mono dur 0.4
+wait 0.9
+text s2 "3 + 1 = 4" at 1640 550 size 56 font mono dur 0.4
+wait 0.9
+text s3 "2 + 2 = 4" at 1640 620 size 56 font mono dur 0.4
+say "Let's draw that guess, 3, 4, 4, as a tree."
+text s4 "→ 3, 4, 4" at 1640 700 size 56 font mono color red dur 0.5
+circle t11 at 480 760 14 dur 0.3
+text t11l "(1, 1)" at 400 830 size 56 dur 0.4
+pop t11
+say "Guess x is 2, y is 1, and you get 4, 7 and 6. Another tree."
+erase g1 g1b s1 s2 s3 s4
+text g2 "guess:\nx = 2, y = 1" at 1640 340 size 56 color red dur 0.7
+box g2b around g2 pad 14 color red dur 0.3
+text s5 "→ 4, 7, 6" at 1640 480 size 56 font mono color red dur 0.6
+circle t21 at 580 740 14 dur 0.3
+text t21l "(2, 1)" at 690 670 size 56 dur 0.4
+pop t21
+say "Every guess gives a tree. Together they make a neat, repeating orchard. Mathematicians call it a lattice."
+erase g2 g2b s5
+circle o9_n2 at 1220 900 11 dur 0.08
++ circle o10_n2 at 1320 880 11 dur 0.08
+circle o4_n1 at 740 900 11 dur 0.08
++ circle o5_n1 at 840 880 11 dur 0.08
++ circle o6_n1 at 940 860 11 dur 0.08
++ circle o7_n1 at 1040 840 11 dur 0.08
++ circle o8_n1 at 1140 820 11 dur 0.08
++ circle o9_n1 at 1240 800 11 dur 0.08
++ circle o10_n1 at 1340 780 11 dur 0.08
+circle on1_0 at 260 900 11 dur 0.08
++ circle o0_0 at 360 880 11 dur 0.08
++ circle o1_0 at 460 860 11 dur 0.08
++ circle o2_0 at 560 840 11 dur 0.08
++ circle o3_0 at 660 820 11 dur 0.08
++ circle o4_0 at 760 800 11 dur 0.08
++ circle o5_0 at 860 780 11 dur 0.08
++ circle o6_0 at 960 760 11 dur 0.08
++ circle o7_0 at 1060 740 11 dur 0.08
++ circle o8_0 at 1160 720 11 dur 0.08
++ circle o9_0 at 1260 700 11 dur 0.08
++ circle o10_0 at 1360 680 11 dur 0.08
+circle on1_1 at 280 800 11 dur 0.08
++ circle o0_1 at 380 780 11 dur 0.08
++ circle o3_1 at 680 720 11 dur 0.08
++ circle o4_1 at 780 700 11 dur 0.08
++ circle o5_1 at 880 680 11 dur 0.08
++ circle o6_1 at 980 660 11 dur 0.08
++ circle o7_1 at 1080 640 11 dur 0.08
++ circle o8_1 at 1180 620 11 dur 0.08
++ circle o9_1 at 1280 600 11 dur 0.08
++ circle o10_1 at 1380 580 11 dur 0.08
+circle on2_2 at 200 720 11 dur 0.08
++ circle on1_2 at 300 700 11 dur 0.08
++ circle o0_2 at 400 680 11 dur 0.08
++ circle o1_2 at 500 660 11 dur 0.08
++ circle o2_2 at 600 640 11 dur 0.08
++ circle o3_2 at 700 620 11 dur 0.08
++ circle o4_2 at 800 600 11 dur 0.08
++ circle o5_2 at 900 580 11 dur 0.08
++ circle o6_2 at 1000 560 11 dur 0.08
++ circle o7_2 at 1100 540 11 dur 0.08
++ circle o8_2 at 1200 520 11 dur 0.08
++ circle o9_2 at 1300 500 11 dur 0.08
+circle on2_3 at 220 620 11 dur 0.08
++ circle on1_3 at 320 600 11 dur 0.08
++ circle o0_3 at 420 580 11 dur 0.08
++ circle o1_3 at 520 560 11 dur 0.08
++ circle o2_3 at 620 540 11 dur 0.08
++ circle o3_3 at 720 520 11 dur 0.08
++ circle o4_3 at 820 500 11 dur 0.08
++ circle o5_3 at 920 480 11 dur 0.08
++ circle o6_3 at 1020 460 11 dur 0.08
++ circle o7_3 at 1120 440 11 dur 0.08
++ circle o8_3 at 1220 420 11 dur 0.08
++ circle o9_3 at 1320 400 11 dur 0.08
+circle on2_4 at 240 520 11 dur 0.08
++ circle on1_4 at 340 500 11 dur 0.08
++ circle o0_4 at 440 480 11 dur 0.08
++ circle o1_4 at 540 460 11 dur 0.08
++ circle o2_4 at 640 440 11 dur 0.08
++ circle o3_4 at 740 420 11 dur 0.08
++ circle o4_4 at 840 400 11 dur 0.08
++ circle o5_4 at 940 380 11 dur 0.08
++ circle o6_4 at 1040 360 11 dur 0.08
++ circle o7_4 at 1140 340 11 dur 0.08
++ circle o8_4 at 1240 320 11 dur 0.08
+circle on2_5 at 260 420 11 dur 0.08
++ circle on1_5 at 360 400 11 dur 0.08
++ circle o0_5 at 460 380 11 dur 0.08
++ circle o1_5 at 560 360 11 dur 0.08
++ circle o2_5 at 660 340 11 dur 0.08
++ circle o3_5 at 760 320 11 dur 0.08
+circle on2_6 at 280 320 11 dur 0.08
+# SYNC: the name lands on "a lattice".
+wait 1.2
+change hd "a lattice: every guess is a tree" dur 0.8
+underline hd color spark
+group orch t11 t21 on2_2 on2_3 on2_4 on2_5 on2_6 on1_0 on1_1 on1_2 on1_3 on1_4 on1_5 o0_0 o0_1 o0_2 o0_3 o0_4 o0_5 o1_0 o1_2 o1_3 o1_4 o1_5 o2_0 o2_2 o2_3 o2_4 o2_5 o3_0 o3_1 o3_2 o3_3 o3_4 o3_5 o4_n1 o4_0 o4_1 o4_2 o4_3 o4_4 o5_n1 o5_0 o5_1 o5_2 o5_3 o5_4 o6_n1 o6_0 o6_1 o6_2 o6_3 o6_4 o7_n1 o7_0 o7_1 o7_2 o7_3 o7_4 o8_n1 o8_0 o8_1 o8_2 o8_3 o8_4 o9_n2 o9_n1 o9_0 o9_1 o9_2 o9_3 o10_n2 o10_n1 o10_0 o10_1
+say "Add 1 to x: one step this way. Add 1 to y: one step that way."
+erase t11l t21l
+arrow ax from 480,760 to 570,742 color green dur 0.4
+text axl "x + 1" at 560 820 size 56 color green dur 0.4
+# SYNC: "Add 1 to y".
+wait 1.0
+arrow ay from 480,760 to 498,670 color green dur 0.4
+text ayl "y + 1" at 380 650 size 56 color green dur 0.4
+say "Now drop in the smudged clues, 9, 10, 10. They land just off one tree."
+text sp "●" at 648 512 size 56 color spark dur 0.3
++ text spt "~" at 690 470 size 70 color spark dur 0.3
+text spl "9, 10, 10\n(smudged)" at 1640 470 size 56 color spark dur 0.7
+arrow spa from 1480,470 to 690,505 color spark dashed dur 0.4
+shake sp
+say "The smudges are small, so the nearest tree must be the key."
+text cap "small smudge → nearest tree = the key" at 900 1010 size 56 dur 1.2
+say "That tree is 8, 9, 10, from the guess x is 2, y is 3. The private key."
+circle gr at 620 540 30 color green dur 0.4
+pop gr
+text grl "8, 9, 10\n→ x = 2, y = 3" at 1640 650 size 56 color green dur 1.0
+say "Without the smudge, the clues would sit right on it, and algebra finds it instantly."
+# DIRECTOR: ghost replay: with no smudge the point sits exactly on the tree.
+move sp to 620 540 dur 0.5
++ move spt to 660 500 dur 0.5
+change cap "no smudge: algebra finds it ✓" dur 0.7
+color cap green
+say "The smudge turns algebra into a search: which tree is nearest?"
+move sp to 648 512 dur 0.5
++ move spt to 690 470 dur 0.5
+change cap "smudge: which tree is nearest?" dur 0.7
+color cap ink
+say "In our toy, that takes a blink. So why is the real padlock any harder?"
+erase spa spl
+# R4 (board only): the honesty footnote.
+text fn "trees really live in\n3-number space;\ndrawn flat here" at 1640 330 size 56 color gray dur 1.1
+
+scene "S17 Directions: line, sheet, room… 768" font hand bg plain hold 1.0 keep sd sdl rc rcl
+# R4 (notes 17, 20): one direction per secret number; neighbors 2 → 8 → 26 → … → a 367-digit number at 768.
+say "Because of directions. Each secret number gives one direction to step in."
+text hd "directions" at 960 240 size 72 dur 0.6
+underline hd color spark
+text sub "1 secret number = 1 direction" at 960 330 size 56 color gray dur 1.0
+say "A simple way to check a tree is nearest: compare it with the trees around it."
+change sub "nearest? compare with its neighbors" dur 1.0
+say "One secret number: the trees sit on a line. Each has 2 neighbors."
+line pl from 160,520 to 540,520 color gray dur 0.3
+circle la at 230 520 14 dur 0.1
++ circle lb at 350 520 14 color green dur 0.1
++ circle lc at 470 520 14 dur 0.1
+arrow la1 from 340,520 to 250,520 color gray dur 0.2
++ arrow la2 from 360,520 to 450,520 color gray dur 0.2
+text pll "1 number:\n2 neighbors" at 350 660 size 56 dur 0.8
+say "Two numbers, like our toy: a flat sheet. Each tree has 8 neighbors, counting diagonals."
+circle q1 at 800 420 14 dur 0.1
++ circle q2 at 900 420 14 dur 0.1
++ circle q3 at 1000 420 14 dur 0.1
++ circle q4 at 800 520 14 dur 0.1
++ circle q5 at 900 520 14 color green dur 0.1
++ circle q6 at 1000 520 14 dur 0.1
++ circle q7 at 800 620 14 dur 0.1
++ circle q8 at 900 620 14 dur 0.1
++ circle q9 at 1000 620 14 dur 0.1
+arrow qa1 from 900,520 to 815,435 color gray dur 0.15
++ arrow qa2 from 900,520 to 900,440 color gray dur 0.15
++ arrow qa3 from 900,520 to 985,435 color gray dur 0.15
++ arrow qa4 from 900,520 to 820,520 color gray dur 0.15
++ arrow qa5 from 900,520 to 980,520 color gray dur 0.15
++ arrow qa6 from 900,520 to 815,605 color gray dur 0.15
++ arrow qa7 from 900,520 to 900,600 color gray dur 0.15
++ arrow qa8 from 900,520 to 985,605 color gray dur 0.15
+text sql "2 numbers:\n8 neighbors" at 900 740 size 56 dur 0.8
+say "Three numbers: a room. Add above and below, and that's 26 neighbors."
+circle f1 at 1320 480 10 dur 0.05
++ circle f2 at 1400 480 10 dur 0.05
++ circle f3 at 1480 480 10 dur 0.05
++ circle f4 at 1320 560 10 dur 0.05
++ circle f5 at 1400 560 10 color green dur 0.05
++ circle f6 at 1480 560 10 dur 0.05
++ circle f7 at 1320 640 10 dur 0.05
++ circle f8 at 1400 640 10 dur 0.05
++ circle f9 at 1480 640 10 dur 0.05
+circle k1 at 1380 420 10 color gray dur 0.05
++ circle k2 at 1460 420 10 color gray dur 0.05
++ circle k3 at 1540 420 10 color gray dur 0.05
++ circle k4 at 1380 500 10 color gray dur 0.05
++ circle k5 at 1460 500 10 color gray dur 0.05
++ circle k6 at 1540 500 10 color gray dur 0.05
++ circle k7 at 1380 580 10 color gray dur 0.05
++ circle k8 at 1460 580 10 color gray dur 0.05
++ circle k9 at 1540 580 10 color gray dur 0.05
+line kd1 from 1320,480 to 1380,420 dashed color gray dur 0.1
++ line kd2 from 1480,480 to 1540,420 dashed color gray dur 0.1
++ line kd3 from 1320,640 to 1380,580 dashed color gray dur 0.1
++ line kd4 from 1480,640 to 1540,580 dashed color gray dur 0.1
+text rml "3 numbers:\n26 neighbors" at 1440 740 size 56 dur 0.8
+say "Each extra direction roughly triples the neighbors to check."
+text x3 "2 → 8 → 26: ×3 (roughly) each time" at 960 880 size 56 color gray dur 1.0
+say "The real new padlock, ML-KEM, has 768 secret numbers in its private key. So: 768 directions."
+erase hd sub pl la lb lc la1 la2 pll q1 q2 q3 q4 q5 q6 q7 q8 q9 qa1 qa2 qa3 qa4 qa5 qa6 qa7 qa8 sql f1 f2 f3 f4 f5 f6 f7 f8 f9 k1 k2 k3 k4 k5 k6 k7 k8 k9 kd1 kd2 kd3 kd4 rml x3
+text lsr "line: 2\nsheet: 8\nroom: 26\n…" at 330 560 size 56 color gray dur 0.8
+arrow r0 from 1350,560 to 1585,601 color blueprint dur 0.25
++ arrow r1 from 1350,560 to 1464,634 color blueprint dur 0.25
++ arrow r2 from 1350,560 to 1444,718 color blueprint dur 0.25
++ arrow r3 from 1350,560 to 1354,710 color blueprint dur 0.25
++ arrow r4 from 1350,560 to 1244,758 color blueprint dur 0.25
++ arrow r5 from 1350,560 to 1252,630 color blueprint dur 0.25
++ arrow r6 from 1350,560 to 1133,607 color blueprint dur 0.25
++ arrow r7 from 1350,560 to 1193,533 color blueprint dur 0.25
++ arrow r8 from 1350,560 to 1197,462 color blueprint dur 0.25
++ arrow r9 from 1350,560 to 1240,378 color blueprint dur 0.25
++ arrow r10 from 1350,560 to 1346,431 color blueprint dur 0.25
++ arrow r11 from 1350,560 to 1439,393 color blueprint dur 0.25
++ arrow r12 from 1350,560 to 1491,459 color blueprint dur 0.25
++ arrow r13 from 1350,560 to 1482,531 color blueprint dur 0.25
+count dn from 3 to 768 at 1350 240 size 100 dur 1.2
+text dnl "768 directions" at 1350 320 size 56 color blueprint dur 0.6
+say "Triple it 768 times over, and the neighbor count is a number 367 digits long."
+type dg "26861089549286413141906337849…" at 960 870 size 56 font mono cps 30 nocaret
+text dgl "3^768 − 1 ≈ 2.7 × 10^366: a 367-digit number" at 960 945 size 56 color gray dur 1.2
+say "Experts have cleverer tricks than checking one by one. But even the best known, even on quantum computers…"
+# SYNC: the red line starts on "even the best known" and finishes on the next line.
+wait 3.0
+text rr "best known attacks, even quantum…" at 960 1015 size 56 color red dur 1.2
+say "…would take far longer than the age of the universe, by current estimates."
+change rr "…far longer than the age of the universe, by current estimates" dur 1.4  # R4 research S1
+say "And the receiver never searches. She knows her secret numbers, so she just subtracts and rounds."
+text rnd "she rounds:\n11 → 10 ✓" at 1680 800 size 56 color green dur 1.0
+pop rc
+# R4 (board only): the clock fact.
+change dgl "(real ML-KEM also wraps numbers on a 3,329-mark clock)" dur 1.2
+
+scene "S18 From pencil to ML-KEM" font hand bg plain hold 0.4 keep sd sdl rc rcl
+# R4 (notes 18, 1): name the thing first ("our pencil padlock… ML-KEM"), never "It locks…".
+say "So that's our pencil padlock. Its grown-up version, ML-KEM, is in your browser right now."
+text mk "ML-KEM" at 960 270 size 100 color blueprint dur 0.7
+text mkg "your pencil padlock, grown up" at 960 370 size 56 color gray dur 1.0
+box bw at 1500 590 360 220 dur 0.4
++ line bwb from 1320,510 to 1680,510 dur 0.4
+icon bwl lock at 1500 610 size 70 color blueprint dur 0.3
+text bwt "in your browser" at 1500 750 size 56 color gray dur 0.7
+say "Same smudged clues, same rounding. Just far bigger."
+text ty "toy:\n2 secret numbers,\n3 clues" at 380 590 size 56 color gray dur 0.8
+arrow tya from 620,590 to 720,590 dur 0.3
+text mkb "ML-KEM:\n768 secret numbers,\nfar more clues" at 980 590 size 56 color blueprint dur 0.9
+say "With ML-KEM, the sender locks 256 random bits at once: the combination. The receiver unlocks them."
+erase ty tya mkb bw bwb bwl bwt
+type bt "0110 1001 1100 … (256 bits)" at 560 760 size 56 font mono color teal cps 30 nocaret
+icon blk lock at 1080 760 size 90 color blueprint dur 0.3
+text bta "all 256 at once" at 560 840 size 56 color gray dur 0.6
+group pk bt blk bta
+move pk by 380 0 dur 0.7
+icon brk key at 1600 680 size 80 color green dur 0.3
+erase blk
+icon bul unlock at 1460 760 size 90 color blueprint dur 0.3
+text cb1 "combination" at 250 270 size 56 color teal dur 0.4
++ text cb2 "combination" at 1670 270 size 56 color teal dur 0.4
+say "The fast AES safe carries the rest. Job one, done by hand."
+box sf at 640 930 260 160 dur 0.4
++ text sft "AES" at 590 930 size 60 font mono dur 0.3
++ circle sfd at 720 930 34 dur 0.3
+text j1 "job 1: LOCK ✓" at 1400 920 size 64 color green dur 0.7
+pop sf
+say "Now job two, the seal. How do you build one Shor's trick can't break?"
+text j2 "job 2: SEAL · Shor-proof?" at 1400 1010 size 64 color violet dur 1.0
+text j2q "?" at 1800 1010 size 80 color red dur 0.3
+shake j2q
+
+scene "S19 The one-time seal" font hand bg plain hold 1.0 transition wipe keep sd sdl rc rcl
+# R4 (notes 19, 12): the fingerprint machine (real SHA-256 prefixes), then the Lamport one-time seal.
+# The sender writes, publishes, signs; the receiver fingerprints and verifies; the snoop changes and forges.
+say "With fingerprints alone. First, the tool: a fingerprint machine, called a hash."
+icon sn person at 960 960 size 100 color red dur 0.3
+text snl "SNOOP" right-of sn size 56 color red gap 20 dur 0.3
+box hb at 900 230 170 120 dur 0.4
++ text hbt "hash" at 900 230 size 56 dur 0.4
+text hbl "fingerprint machine" at 900 345 size 56 color gray dur 0.8
+say "Message in, short fingerprint out. Same message, same fingerprint, every time."
+text msg "Meet at 6pm" at 480 230 size 56 dur 0.5
+arrow min from 660,230 to 810,230 dur 0.2
+shake hb
+arrow mout from 990,230 to 1060,230 dur 0.2
+type out "bcbb 066b …" at 1250 230 size 56 font mono cps 24 nocaret
+# SYNC: "Same message, same fingerprint".
+wait 0.8
+shake hb
+pop out
+say "Change one letter, and it's totally different. And you can't run it backwards."
+change msg "Meet at 7pm" dur 0.4
+shake hb
+change out "a083 01f7 …" dur 0.4
+shake out
+arrow back from 1250,280 to 500,280 bend 40 dashed color red dur 0.5
+text bx "can't run backwards ✗" at 900 420 size 56 color red dur 0.8
+say "Now the seal. Remember, the sender owns this secret: two rows of secret numbers."
+erase back bx
+box sec at 480 625 500 270 color green dur 0.4
+text a1 "41" at 300 560 size 72 font mono dur 0.15
++ text a2 "17" at 420 560 size 72 font mono dur 0.15
++ text a3 "88" at 540 560 size 72 font mono dur 0.15
++ text a4 "23" at 660 560 size 72 font mono dur 0.15
+text b1 "56" at 300 690 size 72 font mono dur 0.15
++ text b2 "92" at 420 690 size 72 font mono dur 0.15
++ text b3 "30" at 540 690 size 72 font mono dur 0.15
++ text b4 "74" at 660 690 size 72 font mono dur 0.15
+text sect "PRIVATE key (sender)" at 480 800 size 56 color green dur 0.8
+say "Top row is used for a 0. Bottom row, for a 1."
+text r0 "0" at 170 560 size 56 color gray dur 0.2
+pop r0
+# SYNC: "Bottom row, for a 1".
+wait 1.2
+text r1 "1" at 170 690 size 56 color gray dur 0.2
+pop r1
+say "He fingerprints each secret, and publishes only the fingerprints. That's his public seal pattern."
+text hh0 "→ hash →" at 860 560 size 56 color gray dur 0.3
++ text hh1 "→ hash →" at 860 690 size 56 color gray dur 0.3
+type p1 "3d91" at 1080 560 size 56 font mono color violet cps 24 nocaret
++ type p2 "4523" at 1250 560 size 56 font mono color violet cps 24 nocaret
++ type p3 "8b94" at 1420 560 size 56 font mono color violet cps 24 nocaret
++ type p4 "535f" at 1590 560 size 56 font mono color violet cps 24 nocaret
+type q1 "7688" at 1080 690 size 56 font mono color violet cps 24 nocaret
++ type q2 "8241" at 1250 690 size 56 font mono color violet cps 24 nocaret
++ type q3 "624b" at 1420 690 size 56 font mono color violet cps 24 nocaret
++ type q4 "eb62" at 1590 690 size 56 font mono color violet cps 24 nocaret
+box pubs at 1335 625 720 270 color blueprint dur 0.4
++ text pubt "PUBLIC seal pattern" at 1335 800 size 56 color violet dur 0.8
+arrow pcr from 1600,480 to 1720,220 dashed color violet dur 0.3
++ arrow pcs from 1100,770 to 990,895 dashed color violet dur 0.3
+say "To sign \"Meet at 6pm\", he fingerprints the message. In our toy: 1, 0, 1, 1."
+change msg "Meet at 6pm" dur 0.4
+change out "bcbb 066b …" dur 0.4
+change hbl "toy: first 4 bits" dur 0.6
+# SYNC: the digits land on "1, 0, 1, 1".
+wait 1.0
+text f1 "1" at 300 420 size 90 font mono dur 0.15
++ text f2 "0" at 420 420 size 90 font mono dur 0.15
++ text f3 "1" at 540 420 size 90 font mono dur 0.15
++ text f4 "1" at 660 420 size 90 font mono dur 0.15
+arrow af from 880,300 to 700,380 bend 20 dur 0.3
+say "He reveals one secret per digit. A 1: bottom row, 56. A 0: top row, 17. Then 30, 74."
+# DIRECTOR: under each fingerprint digit, the matching secret lights up and drops into the signature row.
+pop f1
++ highlight b1 color violet
+text s1 "56" at 300 690 size 72 font mono color violet instant
+move s1 to 300 900 dur 0.5
+wait 0.9
+pop f2
++ highlight a2 color violet
+text s2 "17" at 420 560 size 72 font mono color violet instant
+move s2 to 420 900 dur 0.5
+wait 0.6
+pop f3
++ pop f4
++ highlight b3 color violet
++ highlight b4 color violet
+text s3 "30" at 540 690 size 72 font mono color violet instant
++ text s4 "74" at 660 690 size 72 font mono color violet instant
+move s3 to 540 900 dur 0.5
++ move s4 to 660 900 dur 0.5
+say "Those four numbers are his signature. He sends them with the message."
+text sgt "signature" at 480 990 size 56 color violet dur 0.6
+text sgn "SIGN (sender)" at 300 335 size 56 color pink dur 0.6
+arrow snd from 720,860 to 1380,860 bend -40 dashed color violet dur 0.5
+say "The receiver verifies. She fingerprints the message too, so she knows which secrets to expect."
+text vfr "VERIFY (receiver)" at 1600 335 size 56 color blue dur 0.7
+text vf "her fingerprint: 1 0 1 1" at 1350 420 size 56 dur 1.0
+say "She fingerprints each of the four. All match his public pattern: it's from the sender."
+type vv "7688 4523 624b eb62" at 1320 900 size 56 font mono color violet cps 26 nocaret
+highlight vv color green
++ highlight q1 color green
++ highlight p2 color green
++ highlight q3 color green
++ highlight q4 color green
+icon vok check at 1720 900 size 60 color green dur 0.4
+mark "seal verified"
+say "If the snoop changes the message to \"Meet at 7pm\", the fingerprint's last digit flips to 0."
+shake sn
+change msg "Meet at 7pm" dur 0.4
++ change out "a083 01f7 …" dur 0.4  # R4 research B1
+color msg red
+# SYNC: "last digit flips to 0".
+wait 1.6
+change f4 "0" dur 0.3
+color f4 red
+shake f4
+say "That needs a top-row secret the sender never revealed. So no forgery."
+circle c23 around a4 color red dur 0.4
+text nvr "never revealed" at 830 470 size 56 color gray dur 0.6
+text nf "no forgery ✗" at 720 1000 size 56 color red dur 0.6
+say "And there's no factoring or curve-hopping here, so Shor's trick has nothing to grab."
+erase sgn vfr
+change hbl "no factoring · no curve hops → nothing for Shor" dur 1.2
+say "The catch: each signature reveals half his secrets."
+erase nvr c23 nf vok
+change vf "1 signature: 4 of 8 out" dur 0.8
+color vf pink
+say "If he also signs \"Meet at 1am\", the snoop has enough to forge \"Meet at 7pm\"."
+change msg "Meet at 1am" dur 0.4
++ change out "2c6b b4a3 …" dur 0.4  # R4 research B1
+color msg ink
++ color f4 ink
+change f1 "0" dur 0.2
++ change f4 "0" dur 0.2
+change s1 "41" dur 0.2
++ change s4 "23" dur 0.2
++ change vv "3d91 4523 624b 535f" dur 0.3  # R4 research S2
+color s1 red
++ color s4 red
++ highlight a1 color red
++ highlight a4 color red
+# DIRECTOR: columns 1 and 4 now have both halves out; the snoop assembles 56 · 17 · 30 · 23 for "Meet at 7pm". 92 and 88 never lit.
+text fg "forged: Meet at 7pm ✗" at 1350 1010 size 56 color red dur 0.8
+glitch fg dur 0.6
+say "So it's one-time only. How do real post-quantum seals sign again and again?"
+change hbl "toy: 2-digit secrets, 4-bit fingerprint · real: 256-bit" dur 1.2
+text ot "one-time only" at 1350 420 size 56 color red instant
+erase vf
+pop ot
+
+# ================= PART 5 · WHAT'S NEXT =================
+
+scene "S20 Real seals, real sizes" font hand bg plain hold 0.4
+say "Two ways. SLH-DSA links a huge number of these one-time seals."
+text t1 "SLH-DSA" at 480 110 size 72 color violet dur 0.5
+node n0 at 180 260 r 26 color violet dur 0.12
++ node n1 at 280 260 r 26 color violet dur 0.12
++ node n2 at 380 260 r 26 color violet dur 0.12
++ node n3 at 480 260 r 26 color violet dur 0.12
++ node n4 at 580 260 r 26 color violet dur 0.12
++ node n5 at 680 260 r 26 color violet dur 0.12
++ node n6 at 780 260 r 26 color violet dur 0.12
+edge n0 n1 color violet dur 0.1
++ edge n1 n2 color violet dur 0.1
++ edge n2 n3 color violet dur 0.1
++ edge n3 n4 color violet dur 0.1
++ edge n4 n5 color violet dur 0.1
++ edge n5 n6 color violet dur 0.1
+route n0 n1 n2 n3 n4 n5 n6 color violet weight 6 dur 0.12 id tp
+text t1c "many one-time seals, linked" at 480 380 size 56 color gray dur 0.9
+say "ML-DSA reuses the smudge idea: the sender proves he knows his private key without revealing it."
+text t2 "ML-DSA" at 1400 110 size 72 color violet dur 0.5
+text t2s "~" right-of t2 size 80 color spark gap 14 dur 0.2
+shake t2s
+text t2c "the sender proves he knows\nhis private key,\nwithout revealing it" at 1400 290 size 56 color gray dur 1.4
+say "The cost is size. An old elliptic-curve signature is under half a text message. An ML-DSA one: about a page."
+box bar1 at 215 740 30 50 fill gray solid color gray dur 0.3
+text bl1 "old elliptic-curve signature: 64 bytes" at 830 740 size 56 dur 1.0
+# SYNC: "under half a text message".
+wait 0.6
+box sms at 1640 700 300 80 dur 0.3
++ text smt "< ½ text message" at 1640 620 size 56 dur 0.6
+box smf at 1550 700 120 80 fill gray solid color gray dur 0.3
+box bar2 at 215 850 30 50 fill violet solid color violet dur 0.3
+# SYNC: the violet bar stretches ~50× on "about a page".
+stretch bar2 1500 50 at 950 850 dur 1.2
+box pg at 1810 850 100 130 dur 0.3
++ text pgt "≈ a page" at 1690 960 size 56 dur 0.5
+text bl2 "ML-DSA signature: 3,309 bytes (~50×)" at 850 950 size 60 color violet dur 1.0
+say "More data on every website visit, and a squeeze for tiny chips like bank cards."
+box cd at 960 520 340 210 dur 0.4
++ box cdc at 860 500 70 56 color gray dur 0.4
+text cdl "bank card: tight space" at 960 670 size 56 color gray dur 0.9
+shake cd
+say "But are the new padlocks and seals safe forever?"
+pop t1
++ pop t2
+
+scene "S21 Are the new padlocks safe forever?" font hand bg plain hold 0.4
+say "Nobody can promise that. But nearest-tree puzzles have survived about twenty years of attacks."
+icon nl lock at 300 330 size 200 color blueprint dur 0.5
+text nls "~" right-of nl size 90 color spark gap 6 dur 0.2
+text nq "?" at 470 230 size 130 color red dur 0.3
+# SYNC: "nearest-tree puzzles have survived…".
+wait 1.0
+text yr "nearest-tree puzzles:\n20 years of attacks" at 430 600 size 56 dur 1.2
+say "In November, Anthropic used AI to find a quantum attack on that math."
+box st at 1250 470 1100 640 color violet dur 0.5
++ text sth "30 Nov 2026" at 1250 200 size 56 color violet dur 0.6
+icon pin pin at 760 170 size 60 color red dur 0.3
+text st1 "Anthropic + AI:\na quantum attack on that math" at 1250 310 size 56 dur 1.4
+say "Experts say: far too slow at real sizes, for now."
+text st2 "NCSC · NIST · Cloudflare:\nfar too slow at real sizes,\nfor now" at 1250 490 size 56 color green dur 1.4
+# R4 (board only): the separate December story, and the experts' hedge.
+text st3 "separate from December's\nundisclosed weakness" at 1250 690 size 56 color gray dur 1.2
+say "So there's a backup seal and a backup padlock, built on different math."
+# DIRECTOR: dashed = a different style of lock, built on different math.
+circle bs at 120 900 44 color violet dashed dur 0.4
++ text bst "backup seal: SLH-DSA\n(hashes only)" at 470 900 size 56 dur 1.1
+icon bl lock at 1000 900 size 90 color blueprint dashed dur 0.4
++ text blt "backup padlock: HQC\n(different math)" at 1360 900 size 56 dur 1.1
+say "Could a future AI find a real shortcut? Nobody can rule it out. So the plan: make swapping easy."
+change yr "future AI shortcut?\ncan't rule it out" dur 1.0
+color yr red
+shake nq
+# SYNC: "make swapping easy": two arrows swap places.
+wait 1.4
+arrow sw1 from 760,1010 to 1060,1010 color green dur 0.3
++ arrow sw2 from 1060,1040 to 760,1040 color green dur 0.3
+text swt "make swapping easy" at 1400 1020 size 56 color green dur 0.8
+
+scene "S22 For you, the one idea, and homework" font hand bg plain hold 0.4
+# R4 (notes 12, 21): new board; receiver wording ("the receiver rounds it away"); never "29 − 18 = 10".
+say "For you: keep your phone, browser and apps updated. The new padlocks arrive automatically."
+icon gl globe at 400 470 size 300 color gray dur 0.4
+node d1 at 160 260 r 20 color red dur 0.1
++ node d2 at 640 260 r 20 color red dur 0.1
++ node d3 at 160 690 r 20 color red dur 0.1
++ node d4 at 640 690 r 20 color red dur 0.1
+text d1l "banks" at 160 200 size 56 dur 0.2
++ text d2l "cards" at 640 200 size 56 dur 0.2
++ text d3l "cars" at 160 750 size 56 dur 0.2
++ text d4l "satellites" at 640 750 size 56 dur 0.2
+text mig "years of swapping:\nfinding every old padlock" at 480 890 size 56 color gray dur 1.0
+color d1 green
++ color d2 green
+box ph at 1300 470 200 340 dur 0.3
+arrow up from 1300,560 to 1300,400 color green dur 0.3
+text upt "update" at 1300 600 size 56 color green dur 0.3
+color d3 green
++ color d4 green
+text auto "new padlocks arrive automatically" at 1300 770 size 56 dur 1.0
+say "If you remember one thing: the new padlock hides the secret under a little smudge."
+erase gl d1 d2 d3 d4 d1l d2l d3l d4l mig ph up upt auto
+icon sd person at 170 130 size 110 color pink dur 0.3
++ icon rc person at 1750 130 size 110 color blue dur 0.3
+text sdl "SENDER" right-of sd size 56 color pink gap 20 dur 0.3
++ text rcl "RECEIVER" left-of rc size 56 color blue gap 20 dur 0.3
+text oi "3x + 4y ≈ 29" at 760 450 size 72 font mono dur 0.6
+text os "~" right-of oi size 90 color spark gap 16 dur 0.2
+text oil "what the sender sent" at 760 560 size 56 color pink dur 0.7
+shake os
+say "The receiver rounds it away. Nobody else can, as far as we know. Not even a quantum computer."
+text rq "receiver: 29 − 18 =" at 1150 700 size 64 color gray dur 0.5
+text r11 "11" right-of rq size 72 font mono gap 20 dur 0.2
+move os to 1660 690 dur 0.5
+erase os
+text r10 "→ 10 → bit 1" at 1400 790 size 64 font mono color green dur 0.5
+text rok "the receiver rounds it away ✓" at 1300 880 size 60 color green dur 0.9
+icon sn person at 960 960 size 90 color red dur 0.3
+text stk "everyone else: stuck\n(as far as we know)" at 500 960 size 56 color gray dur 0.9
+say "Homework: find MLKEM in Chrome's Privacy and security panel. Steps are on screen."
+erase oi oil rq r11 r10 rok sn stk
+text pth "Chrome → google.com → F12 (Mac ⌥⌘I) →\nPrivacy and security → click the site" at 960 330 size 56 color gray dur 1.2
+box lp at 960 620 640 300 dur 0.4
+text tl1 "TLS 1.3" at 960 530 size 56 font mono dur 0.2
+text tx1 "X25519" at 810 620 size 56 font mono dur 0.2
+text tx2 "MLKEM" right-of tx1 size 56 font mono gap 0 dur 0.2
+text tx3 "768" right-of tx2 size 56 font mono gap 0 dur 0.2
+text tl3 "AES_128_GCM" at 960 710 size 56 font mono dur 0.3
+circle cx around tx2 color spark dur 0.4
+pop tx2
+say "That's the padlock you built by hand. Tell me what you find."
+icon hp lock at 1500 620 size 110 color blueprint dur 0.3
+text hps "~" right-of hp size 80 color spark gap 6 dur 0.2
+arrow hpa from 1430,620 to 1290,620 color blueprint dur 0.3
+text hpt "the padlock you built" at 1500 760 size 56 color blueprint dur 0.8
+
+# R4 (note 21): video 1's Outro, copied exactly (pvsnp-v3.sketch, scene "Outro"), plus a 15 s quiet hold for YouTube's end screen.
+scene "Outro" bg grid hold 1.5 transition wipe
+# DIRECTOR: names the channel.
+say "And that's the video. The goal of First Principles Engineer is to distil complex problems down to first principles."
+lockup brand at 960 330 size 120
+sweep brand
+say "Let me know in the comments which concept or engineering challenge you'd like me to break down next."
+text cm "comment: what should I break down next?" at 960 600 size 64 color gray
+# DIRECTOR: "please continue chasing the fundamental truth" restored from the creator's original.
+say "Until next time, please keep chasing the fundamental truth."
+text fin "keep chasing the fundamental truth" at 1010 810 size 76 font script color blue
+bolt left-of fin size 110
+wait 15

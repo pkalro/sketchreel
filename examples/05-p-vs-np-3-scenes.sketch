@@ -1,0 +1,30 @@
+# A whole video: one scene per beat of the narration
+scene "Title" font marker bg plain
+text t "The Million-Dollar Question" at 960 460 size 120
+underline t color red
+wait 0.3
+text s "P vs NP, on a whiteboard" below t size 56 font neat color gray gap 50
+
+scene "The equation" font hand bg grid
+text p1 "P" at 600 460 size 280
+wait 0.3
+text eq "=" right-of p1 size 280 gap 70
+text p2 "P" right-of eq size 280 gap 70
+wait 0.8
+zap p2
+prefix p2 "N" color red
++ pop p1
+wait 0.4
+suffix p2 "?" color red
+
+scene "Check vs solve" font sans bg dots
+text c "Easy to check" at 520 420 size 80
+box bc around c pad 32 color green
+text v "Easy to solve" at 1400 420 size 80
+box bv around v pad 32 color blue
+wait 0.4
+arrow a1 from bc to bv bend -80 dashed
++ text "always?" at 960 250 size 60 font script color red
+wait 0.6
+text q "If it's easy to check, is it easy to solve?" at 960 800 size 60
+highlight q

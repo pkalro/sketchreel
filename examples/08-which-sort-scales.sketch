@@ -1,0 +1,15 @@
+# Comparing growth rates
+scene "Growth rates" bg plain
+text t "Which sort scales?" at 960 200 size 120 bold
+underline t
+wait 0.4
+text a "O(n²)" at 600 560 size 200 color red
+wait 0.3
+text b "O(n log n)" at 1340 560 size 200 color green
+wait 0.7
+cross a
+wait 0.3
+circle around b
+zoom b factor 1.5
+wait 1.2
+zoom reset

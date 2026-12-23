@@ -1,0 +1,544 @@
+# P vs NP: why it matters, and what AI has to do with it (v3: director's cut, synced)
+# Narration is in the say lines. Record in Present with "Show my narration" on.
+# v2: new arc with Sudoku as the concrete definition of NP (cold open, then defined, then the NP-complete payoff).
+# "# REVIEW:" marks the fact-check fixes from v1 (kept). "# DIRECTOR:" marks narration that is new or substantially rewritten in v2.
+# The "Channel ident" scene (designer) follows "Hey guys" and keeps its P = NP screen (pe eqs npx).
+wpm 160
+board light
+
+scene "Cold open" font hand bg plain hold 0.6
+# DIRECTOR: cold open. The hook lands in the first seconds: a real 9x9 Sudoku (shown for scale), the check/solve gap, and the stakes.
+line from 306,182 to 306,938 color gray weight 2 dur 0.3
++ line from 222,266 to 978,266 color gray weight 2 dur 0.3
++ line from 390,182 to 390,938 color gray weight 2 dur 0.3
++ line from 222,350 to 978,350 color gray weight 2 dur 0.3
++ line from 558,182 to 558,938 color gray weight 2 dur 0.3
++ line from 222,518 to 978,518 color gray weight 2 dur 0.3
++ line from 642,182 to 642,938 color gray weight 2 dur 0.3
++ line from 222,602 to 978,602 color gray weight 2 dur 0.3
++ line from 810,182 to 810,938 color gray weight 2 dur 0.3
++ line from 222,770 to 978,770 color gray weight 2 dur 0.3
++ line from 894,182 to 894,938 color gray weight 2 dur 0.3
++ line from 222,854 to 978,854 color gray weight 2 dur 0.3
+box at 348 308 252 252 dur 0.4
++ box at 600 308 252 252 dur 0.4
++ box at 852 308 252 252 dur 0.4
++ box at 348 560 252 252 dur 0.4
++ box at 600 560 252 252 dur 0.4
++ box at 852 560 252 252 dur 0.4
++ box at 348 812 252 252 dur 0.4
++ box at 600 812 252 252 dur 0.4
++ box at 852 812 252 252 dur 0.4
+text r1 "5 3 4 6 7 8 9 1 2" at 600 224 size 70 font mono dur 0.5
++ text r2 "6 7 2 1 9 5 3 4 8" at 600 308 size 70 font mono dur 0.5
++ text r3 "1 9 8 3 4 2 5 6 7" at 600 392 size 70 font mono dur 0.5
++ text r4 "8 5 9 7 6 1 4 2 3" at 600 476 size 70 font mono dur 0.5
++ text r5 "4 2 6 8 5 3 7 9 1" at 600 560 size 70 font mono dur 0.5
++ text r6 "7 1 3 9 2 4 8 5 6" at 600 644 size 70 font mono dur 0.5
++ text r7 "9 6 1 5 3 7 2 8 4" at 600 728 size 70 font mono dur 0.5
++ text r8 "2 8 7 4 1 9 6 3 5" at 600 812 size 70 font mono dur 0.5
++ text r9 "3 4 5 2 8 6 1 7 9" at 600 896 size 70 font mono dur 0.5
+# DIRECTOR:
+say "Here's a finished Sudoku. Checking it takes seconds: every row, column and box has one to nine, once."
+box k1 at 600 224 776 92 color green dur 0.4
+box k2 at 264 560 92 776 color green dur 0.4
+box k3 at 348 308 268 268 color green dur 0.4
+text ck "checking it: seconds ✓" at 1440 330 size 72 color green
+# DIRECTOR:
+say "Filling one in from scratch? Different story."
+erase k1 k2 k3
+text sv "solving it: ???" at 1440 480 size 72 color red
+shake sv
+# DIRECTOR:
+say "Whether that gap is real is a million-dollar question."
+text q "P vs NP" at 1440 690 size 120
+underline q color red
+# SYNC: split so the padlock appears on the word "padlock".
+say "And if it isn't, the math behind every padlock on the internet could fall apart."
+icon lk lock below q size 120 gap 50 color red
+shake lk
+
+scene "Hey guys" font hand bg grid hold 0.4
+# The title is built from the same ids the ident keeps (pe), so the P carries through to the final "P = NP" frame.
+text pe "P" at 640 540 size 260
+text tvs "vs" right-of pe size 260 gap 60
+text tnp "NP" right-of tvs size 260 gap 60
+say "Hey guys. This video is being recorded at a time when the industry is going through a whirlwind."
+# REVIEW: fact-check. No reliable source found for a Meta CTO (Andrew Bosworth) tweet saying "humanity needs to be ready for what's coming". The closest verifiable statement is Meta's Chief AI Officer Alexandr Wang's X essay "Superintelligence is Arriving" (22 Nov 2026). The original line was: "Meta's CTO has tweeted that humanity needs to be ready for what's coming." Keep it only if you can link the actual tweet.
+say "Meta's AI chief has posted that superintelligence is arriving, and that humanity needs to be ready for what's coming."
+text n1 "Meta's AI chief:\n'superintelligence is arriving'" at 500 180 size 56 color gray
+# REVIEW: hedge. No source shows that all frontier-lab CEOs claim RSI or superintelligence has already been achieved. Wang (not a CEO) says it is arriving and cites the Riemann proof. "claimed proof" matches the Clay Institute's status: "active", not "solved".
+# DIRECTOR: tightened; the REVIEW hedge ("close", "claimed proof") is kept word for word.
+say "Frontier lab leaders say AI is coming for us, and that recursive self-improvement, even superintelligence, is close,"
+text n2 "AI leaders:\n'RSI is close'" at 1440 180 size 56 color gray
+# SYNC: split so the Riemann note appears when Riemann is named.
+say "thanks to the claimed proof of the Riemann Hypothesis."
+text n3 "Riemann Hypothesis:\nclaimed AI-assisted proof" at 1440 915 size 56 color gray
+# DIRECTOR: new bridge. Tees up the P = NP question that the board is about to ask.
+say "And the internet is already asking whether AI could crack this one next."
+erase n1 n2 n3
+erase tvs tnp
+# Stage direction: the board goes dark and the N twinkles in neon in front of the P.
+theme dark
+bg plain
+prefix pe "N" id nf color pink
+neon nf color pink twinkle for 3
+# DIRECTOR: the creator's money joke, reworded so it hands straight to the ident's "And that's exactly why I'm starting this channel."
+say "And honestly? I'd also like to earn some money before AI takes my job away."
+text n4 "(half joking)" at 960 900 size 60 color gray
+wait 0.6
+# The N steps aside and the question resolves to P = NP. Final state = the fixed handoff to the ident (pe, eqs, npx only).
+erase nf n4
+move pe to 640 540
+text eqs "=" right-of pe size 260 gap 60
+text npx "NP" right-of eqs size 260 gap 60
+neon npx color pink
+wait 0.6
+
+scene "Channel ident" theme dark bg plain keep pe eqs npx transition cut hold 1.2
+# Beat 1: lean in on the P = NP screen; NP gives a tiny warning flicker.
+say "And that's exactly why I'm starting this channel."
+zoom at 960 540 factor 1.08 dur 3
+glitch npx dur 0.3
+# Beat 2: "Whatever AI can do" = NP glitches; "it can't tell stories" = it short-circuits and dies.
+say "Whatever AI can do, it can't tell stories, or make hard ideas simple for humans."
+glitch npx dur 1.5
+sparks npx color pink n 18 size 260
++ glitch npx out dur 0.7
+wait 0.8
+# "or make hard ideas simple": the = stretches into one clean baseline on a drafting grid.
+stretch eqs 1240 26 below pe gap 24 at 960 dur 1.2
++ blueprint bp dur 1.4
++ zoom reset dur 1.2
+wait 0.5
+# "for humans": the hand-written P, the human mark.
+pop pe
+# Beat 3: the P becomes the P of Principles, the = becomes the rule; FIRST and ENGINEER are typed.
+say "Welcome to First Principles Engineer."
+lockup brand from pe rule eqs at 960 540
+sweep brand
+wait 0.5
+
+scene "First principles" font hand bg dots hold 0.8 transition wipe
+# DIRECTOR: picks up from the ident's "Welcome to First Principles Engineer." The goal line moved here from the intro.
+say "Here, we cut through the noise and go back to first principles. Today: why P vs NP matters far beyond what today's internet can handle."
+text fp "from first principles" at 960 540 size 130
+underline fp color blue
+erase fp
+text h "Today" at 960 140 size 110
+underline h
+# DIRECTOR: tightened.
+say "I'm structuring this video into concrete truths, building from the ground up."
+list toc "What is complexity?" "Sudoku: easy to check, hard to solve" "P and NP: just two classes" "The trapdoor behind every padlock" "Can AI crack P vs NP?" "Why P = NP breaks the internet" at 960 590 size 64 numbered dur 0.6
+
+scene "Complexity" bg grid hold 1
+# DIRECTOR: tightened (two lines merged).
+say "Let's start with complexity. In very simple terms: how hard is a problem to solve, as the input gets bigger?"
+text h "complexity" at 960 120 size 110
+text d "time to solve  vs  input size n" below h size 64 color gray gap 20
+# REVIEW: typo fix. The original "the time it would take a list of numbers" was missing its verb. "sorting" is the usual example; use whatever task you meant.
+say "Take sorting a list of numbers. 3 numbers take much less time than 30,000."
+text a "[3, 9, 4]" at 520 470 size 80 font mono
+text af "3 numbers: fast" below a size 60 color green gap 20
+text b "[7, 2, …, 5]" at 1400 470 size 80 font mono
+count bf from 3 to 30000 below b size 60 color orange gap 20 commas suffix " numbers: slower" dur 1
+arrow ar from a to b
+say "The time depends on the input size, so every problem can be slotted into a complexity class."
+# DIRECTOR: the subtitle is erased too, so it no longer collides with the plot's axis labels.
+erase a af b bf ar d
+say "Polynomial time is one such class: solvable in the order of n to the k, where n is the input size and k is a constant."
+text nk "n^k" at 520 420 size 220 color blue
+# DIRECTOR: plot labels are written as separate text so they stay at 56 px or more (plot's own labels are 40-44 px).
+plot g1 "n" at 1380 660 780 440 ymax 100 label " " xlabel " " ylabel " " dur 0.8
+plot g2 "n^2" at 1380 660 780 440 ymax 100 label " " xlabel " " ylabel " " dur 0.8
+plot g3 "n^3" at 1380 660 780 440 ymax 100 label " " xlabel " " ylabel " " dur 0.8
+text lg3 "n³" at 1300 400 size 60 color green
++ text lg2 "n²" at 1800 410 size 60 color red
++ text lg1 "n" at 1830 820 size 60 color blue
++ text lgx "input size n" at 1640 950 size 56 color gray
++ text lgy "time" at 1080 400 size 56 color gray
+text pr "polynomial time =\nstays manageable as n grows" below nk size 64 gap 30
+highlight pr
+# DIRECTOR: new connective line. Plants the letter P before Sudoku defines NP.
+say "Hold on to that word, polynomial. It's the P in P vs NP."
+text pw "P = Polynomial" at 520 920 size 72 color blue
+# DIRECTOR: the "high-school nightmares" and "classists" lines merged. REVIEW's restored "and judged them" is kept.
+say "All those high-school nightmares about n to the k? Yes, we've been classists with algorithms, and judged them."
+text cl "classist?" at 300 220 size 80 font script color red
+pop cl
+
+scene "Sudoku: check it" font hand bg plain hold 0.6 transition wipe
+# DIRECTOR: new scene. Sudoku defines NP concretely ("easy to check"), before the delivery-route and map examples.
+say "Now let's make it concrete, with a puzzle you've definitely seen: Sudoku."
+text h "Sudoku" at 1410 170 size 120
+box sb1 at 380 420 280 280 dur 0.4
++ box sb2 at 660 420 280 280 dur 0.4
++ box sb3 at 380 700 280 280 dur 0.4
++ box sb4 at 660 700 280 280 dur 0.4
+line sl1 from 380,280 to 380,840 color gray weight 2 dur 0.3
++ line sl2 from 660,280 to 660,840 color gray weight 2 dur 0.3
++ line sl3 from 240,420 to 800,420 color gray weight 2 dur 0.3
++ line sl4 from 240,700 to 800,700 color gray weight 2 dur 0.3
+# DIRECTOR:
+say "Here's a mini 4 by 4. Every row, column and 2 by 2 box holds 1 to 4, exactly once."
+text c11 "1" at 310 350 size 96 dur 0.25
++ text c12 "2" at 450 350 size 96 dur 0.25
++ text c13 "3" at 590 350 size 96 dur 0.25
++ text c14 "4" at 730 350 size 96 dur 0.25
++ text c21 "3" at 310 490 size 96 dur 0.25
++ text c22 "4" at 450 490 size 96 dur 0.25
++ text c23 "1" at 590 490 size 96 dur 0.25
++ text c24 "2" at 730 490 size 96 dur 0.25
++ text c31 "2" at 310 630 size 96 dur 0.25
++ text c32 "1" at 450 630 size 96 dur 0.25
++ text c33 "4" at 590 630 size 96 dur 0.25
++ text c34 "3" at 730 630 size 96 dur 0.25
++ text c41 "4" at 310 770 size 96 dur 0.25
++ text c42 "3" at 450 770 size 96 dur 0.25
++ text c43 "2" at 590 770 size 96 dur 0.25
++ text c44 "1" at 730 770 size 96 dur 0.25
+# DIRECTOR:
+say "A friend hands you this grid: solved it! Are they right? Checking is easy."
+box kr at 520 350 580 118 color green dur 0.4
+# DIRECTOR:
+say "Row one: 1, 2, 3, 4. Column one: 1, 3, 2, 4. Top-left box: fine."
+wait 1
+erase kr
+box kc at 310 560 118 580 color green dur 0.4
+wait 1
+erase kc
+box kb at 380 420 290 290 color green dur 0.4
+count chk from 0 to 12 at 1410 400 size 90 color green suffix " checks ✓" dur 2
+# DIRECTOR:
+say "Four rows, four columns, four boxes: twelve quick checks."
+erase kb
+# DIRECTOR: accuracy. An n²×n² grid has 3n² groups of n² cells, so about 3n⁴ cell checks: polynomial in the grid size.
+say "And it stays easy as the grid grows. Even a giant n squared by n squared grid needs only about 3 n to the 4 checks. Polynomial."
+text gn "n²×n²: about 3n⁴ checks" below chk size 64 gap 50
+text pl "polynomial ✓" below gn size 80 color green gap 30
+highlight pl color green
+group sg sb1 sb2 sb3 sb4 sl1 sl2 sl3 sl4 c11 c14 c23 c34 c41 c42
+
+scene "Sudoku: solve it" font hand bg plain hold 0.8 keep sg c12 c13 c21 c22 c24 c31 c32 c33 c43 c44
+# DIRECTOR: new scene. Same grid, now the hard direction. The six givens left behind have a unique solution (checked).
+say "Now flip it. Here are just a few clues. Fill in the rest."
+erase c12 c13 c21 c22 c24 c31 c32 c33 c43 c44
+text h2 "now solve it" at 1410 170 size 110
+# DIRECTOR:
+say "A 4 here? No, there's already a 4 in that row. Try a 3."
+text t1 "4" at 590 350 size 96 color red
+shake t1
+change t1 "3"
+color t1 gray
+# DIRECTOR: answers "can't a computer just solve it?" before the viewer asks. Backtracking is correct but exponential in the worst case.
+say "That's backtracking: guess, hit a dead end, undo, try the next option. It always finds the answer eventually."
+text btk "guess → dead end → undo → next guess" at 1410 330 size 56 color gray
+line tb0 from 1410,420 to 1250,520 color gray dur 0.3
++ line tb1 from 1410,420 to 1570,520 color gray dur 0.3
+line tb2 from 1250,520 to 1170,620 color gray dur 0.25
++ line tb3 from 1250,520 to 1330,620 color gray dur 0.25
++ line tb4 from 1570,520 to 1490,620 color gray dur 0.25
++ line tb5 from 1570,520 to 1650,620 color gray dur 0.25
+cross tb3 color red
++ cross tb2 color red
+say "But eventually is the catch. Every new empty square multiplies the guesses, and the tree of guesses explodes."
+line tb6 from 1170,620 to 1130,720 color gray dur 0.2
++ line tb7 from 1170,620 to 1210,720 color gray dur 0.2
++ line tb8 from 1330,620 to 1290,720 color gray dur 0.2
++ line tb9 from 1330,620 to 1370,720 color gray dur 0.2
++ line tc0 from 1490,620 to 1450,720 color gray dur 0.2
++ line tc1 from 1490,620 to 1530,720 color gray dur 0.2
++ line tc2 from 1650,620 to 1610,720 color gray dur 0.2
++ line tc3 from 1650,620 to 1690,720 color gray dur 0.2
+text tx "2 → 4 → 8 → 16 → … guesses" at 1410 800 size 56 color red
+erase btk tb0 tb1 tb2 tb3 tb4 tb5 tb6 tb7 tb8 tb9 tc0 tc1 tc2 tc3 tx
+# VIEWER: the grid now fills in while backtracking succeeds, not while saying "nobody has found a way".
+say "On a tiny grid like this, a few backtracks and we're done."
+text c12 "2" at 450 350 size 96 color green dur 0.25
++ text c21 "3" at 310 490 size 96 color green dur 0.25
++ text c22 "4" at 450 490 size 96 color green dur 0.25
++ text c24 "2" at 730 490 size 96 color green dur 0.25
++ text c31 "2" at 310 630 size 96 color green dur 0.25
++ text c32 "1" at 450 630 size 96 color green dur 0.25
++ text c33 "4" at 590 630 size 96 color green dur 0.25
++ text c43 "2" at 590 770 size 96 color green dur 0.25
++ text c44 "1" at 730 770 size 96 color green dur 0.25
+# DIRECTOR: accuracy. A standard 9x9 is easy for a computer; the hard part is the general n²×n² family (NP-complete, so no polynomial-time algorithm is known).
+say "Now, a computer backtracks through a normal 9 by 9 in milliseconds. But keep growing the grid, 16 by 16, 25 by 25, 100 by 100, and every method we know eventually blows up."
+# DIRECTOR: illustrative curves. Checking grows polynomially (stays on the chart); every known solving method grows exponentially in the worst case.
+plot pc "n^2" at 1400 650 760 440 ymax 100 color green label " " xlabel " " ylabel " "
+plot ps "2^n" at 1400 650 760 440 ymax 100 color red label " " xlabel " " ylabel " "
+text lps "solving ✗" at 1390 380 size 64 color red
++ text lpc "checking ✓" at 1640 770 size 64 color green
++ text lpx "grid size" at 1660 930 size 56 color gray
+# DIRECTOR:
+say "Nobody has found a way to solve Sudoku of every size in polynomial time."
+group sg2 sg t1 c12 c21 c22 c24 c31 c32 c33 c43 c44
+
+scene "P and NP" font hand bg plain hold 1 keep sg2
+# DIRECTOR: names come after the concrete example (director/viewer reviews). v1's "Just two classes" and "P inside NP" boards are merged here, beside the Sudoku grid.
+say "That gap has a name. Problems whose answers can be checked in polynomial time are called NP. Sudoku is the poster child."
+box around sg2 pad 30 color green
+text npd "NP = answer can be CHECKED fast" at 1380 130 size 64 color green
+circle npo at 1380 560 340 color green
+text npl "NP" at 1380 320 size 110 color green
+# DIRECTOR: the creator's "NP problems are very important" paragraph, moved here from the cut route scene and tightened.
+say "And NP problems are very important. Many real problems can't be solved with the computing power we have, but can be verified in polynomial time."
+say "Problems you can actually solve in polynomial time are called P."
+circle po at 1380 640 140 color blue
+text pl "P" at 1380 640 size 130 color blue
+text ppd "P = answer can be FOUND fast" at 1380 990 size 64 color blue
+say "So, P and NP are just two complexity classes. That's it."
+# DIRECTOR: the creator's "subset" line, tightened, plus the open question.
+say "And P sits inside NP: anything you can solve quickly, you can also check quickly. Or is it the same circle? Nobody knows."
+text same "same circle? nobody knows" at 520 970 size 60 color gray
+
+scene "The trapdoor" bg grid hold 0.8
+# DIRECTOR (v3): rebuilt with tiny numbers a viewer can try in their head. 10-digit primes were hard to follow and, as the earlier review noted, a toy 10-digit N factors instantly anyway.
+# REVIEW (accuracy): factoring is in NP, so P = NP would make it fast. It is NOT known to be NP-complete, so "hard to un-multiply" is a belief, not a proof. Hence "as far as anyone knows".
+say "Now, why does any of this matter outside puzzles? Because the padlocks on the internet are built on the same kind of gap."
+text h "the trapdoor" at 960 110 size 100
+say "Quick test. What's 7 times 13?"
+text fw "7 × 13 = ?" at 480 330 size 90 font mono
+say "Easy. 91."
+change fw "7 × 13 = 91"
+color fw green
+text fwt "multiplying: easy" below fw size 56 color green gap 20
+say "Now go backwards. Which two numbers multiply to make 91?"
+text bw "? × ? = 91" at 1440 330 size 90 font mono
+say "Harder, right? You have to start guessing. 2? No. 3? No. 5? No. 7? Yes: 7 times 13."
+list gs "2 ✗" "3 ✗" "5 ✗" "7 ✓" at 1440 600 size 60 dur 0.4
+change bw "7 × 13 = 91"
+color bw green
+text bwt "un-multiplying: guess and check" below bw size 56 color orange gap 20
+# VIEWER: connects the padlock to Sudoku, so the later "Sudoku solver breaks banking" payoff makes sense.
+say "Notice the pattern? Checking a guess is one multiplication, just like checking a Sudoku. Finding it is the hard part. Same gap."
+text cg "checking a guess:\none multiplication\n(just like checking a Sudoku)" at 480 590 size 56 color blue
+say "Now make the two secret numbers hundreds of digits long. Multiplying them still takes a computer a split second."
+erase gs
+text bigm "multiply two 300-digit numbers: instant ✓" at 960 760 size 60 color green
+say "Going backwards would take millions of years, as far as anyone knows."
+text bigf "find the two numbers again: millions of years ✗" at 960 860 size 60 color red
+say "That's your bank's padlock. Anyone can snap it shut using the big number. Only the person who knows the two secret numbers can open it."
+icon lk lock at 1680 560 size 120
+icon ky key at 1680 560 size 90 color green
+erase lk
+erase ky
+icon ul unlock at 1680 560 size 120 color green
+# REVIEW: the creator's closing sentence.
+say "Easy to lock and unlock with the secret, practically impossible to reverse-engineer without it."
+text e3 "easy to lock, practically impossible to pick without the key" at 960 985 size 56
+highlight e3
+
+scene "A million dollars" bg plain hold 1
+say "So now we know what P and NP mean. In 2000, the Clay Mathematics Institute picked seven problems that need god-level knowledge and resilience to solve."
+text h "Clay Millennium Prize Problems · 2000" at 960 120 size 80
+text m1 "P vs NP" at 560 290 size 64 dur 0.6
+text m2 "Riemann Hypothesis" at 1360 290 size 64 dur 0.7
+text m3 "Yang–Mills" at 560 410 size 64 dur 0.6
+text m4 "Navier–Stokes" at 1360 410 size 64 dur 0.6
+text m5 "Hodge Conjecture" at 560 530 size 64 dur 0.7
+text m6 "Birch & Swinnerton-Dyer" at 1360 530 size 64 dur 0.8
+text m7 "Poincaré (solved by Perelman, 2003)" at 960 650 size 64 color gray dur 0.9
+circle around m1 color red
+say "Solve one, and they award you a million dollars."
+count money from 0 to 1000000 at 960 860 size 120 color green prefix "$" commas suffix " each" dur 1.4
+underline money color green
+
+scene "November 2026" theme dark bg plain hold 1 transition zoom
+say "Now fast forward to November 2026. AI isn't just writing emails anymore. It's cracking the deepest mysteries in mathematics."
+text h "November 2026" at 960 130 size 110
+say "Just days ago, an AI-assisted proof dropped for one of the seven Millennium Prize Problems: the Riemann Hypothesis."
+text r "Riemann Hypothesis: AI-assisted proof" at 960 290 size 72 color yellow
+neon r color yellow
+text rs "announced 20 Nov · not yet peer-reviewed" below r size 56 color gray gap 16
+# REVIEW: fact-check. The author (Levent Alpöge) said on 23 Nov 2026 that the "250,000+ pages" figure was a joke. The verified number is about 17 million lines of Lean, plus a four-page written sketch. The original line was: "The proof is 250,000 pages long, written in 17 million lines of verification code."
+say "The proof is written in about 17 million lines of Lean verification code. And that viral '250,000 pages' figure? The author says it was a joke."
+count lc from 0 to 17000000 at 960 520 size 110 commas suffix " lines of Lean" dur 2
+text pg "250,000 pages" at 820 690 size 72 color gray
+strike pg
+text jk "(a joke, says the author)" right-of pg size 56 color gray gap 30
+say "A computer has already checked the logic, even though no human has actually read or understood the whole thing yet."
+text ok1 "checked by a computer ✓" at 560 900 size 64 color green
+text no1 "understood by a human ✗" at 1380 900 size 64 color red
+
+scene "Could AI prove P = NP?" theme dark bg plain hold 1 transition cut
+say "And immediately, the internet started panicking about another Millennium problem: P versus NP."
+text eq "P = NP ?" at 960 420 size 220
+say "Could AI prove that P equals NP? Meaning every problem whose answer can be checked quickly can also be solved quickly?"
+text def "checked fast  ⇒  solved fast?" below eq size 64 color gray gap 40
+beat
+zap eq
+
+scene "A misplaced truth" bg grid hold 1
+say "First-principles intuition screams no. Finding a needle in a haystack has to be harder than checking you're holding one."
+text f "find the needle" at 560 230 size 80
+text v "check the needle" at 1360 230 size 80
+text fh "hard" below f size 110 color red gap 30
+text vh "easy" below v size 110 color green gap 30
+say "But that intuition hides a massive blind spot, what I call a misplaced truth."
+text mt "we know every algorithm that exists" at 960 640 size 72
+say "We assume we know all the algorithms in the universe. We don't."
+strike mt
+say "Reality might hide a mathematical shortcut that humans simply haven't conceived yet."
+text sc "a hidden shortcut?" at 1010 800 size 80 font script color violet
+bolt left-of sc size 110
+# ACCURACY: limited to NP (quick-to-check) problems, says "if it exists", and marks "algorithmic singularity" as the creator's own term.
+say "If that shortcut exists, and a superintelligent model found it for even one of these hardest problems, what I'd call an algorithmic singularity, then reductions would let us translate every problem whose answer is quick to check into that one problem, and solve them all."
+pop sc
+text ma "every quick-to-check problem  →  one master algorithm" at 960 960 size 64 color violet
+
+scene "Hamiltonian cycle" bg dots hold 1 transition wipe
+# VIEWER: shorter opener; the "A → B" card is cut.
+say "Confused? Let's break it down with maps and routes."
+text h "Hamiltonian cycle" at 960 110 size 96
+# DIRECTOR: the creator's delivery-route example now lives here, because it is exactly a Hamiltonian cycle.
+say "Take two famous puzzles. First, the Hamiltonian cycle. Think of a delivery route: given a map of towns and roads, can you start at home, visit every town exactly once, and come back home?"
+node h1 "home" at 960 330 r 30 side above color red fill yellow solid size 56
++ node h2 "" at 1250 450 r 30
++ node h3 "" at 1250 710 r 30
++ node h4 "" at 960 830 r 30
++ node h5 "" at 670 710 r 30
++ node h6 "" at 670 450 r 30
+edge h1 h2 color gray
++ edge h2 h3 color gray
++ edge h3 h4 color gray
++ edge h4 h5 color gray
++ edge h5 h6 color gray
++ edge h6 h1 color gray
++ edge h1 h4 color gray
++ edge h2 h5 color gray
+group hm h1 h2 h3 h4 h5 h6 h1-h2 h2-h3 h3-h4 h4-h5 h5-h6 h6-h1 h1-h4 h2-h5
+route h1 h2 h3 h4 h5 h6 loop color green dur 0.45 id hr
+# REVIEW: restored the creator's "we are not chickening out". DIRECTOR: moved here with the route example, merged with "trillions of combinations", and paired with the check-it-fast half.
+# VIEWER: "trillions" for six towns did not ring true. 60 towns give about 59!/2 ≈ 7×10^79 round trips, roughly the number of atoms in the observable universe.
+say "With six towns that's easy. With sixty, brute force means trying about as many routes as there are atoms in the universe. And no, we're not chickening out: checking a proposed route still takes seconds."
+text tr "60 towns: about 10^80 routes to try ✗" at 960 975 size 60 color red
+text ckr "checking one: seconds ✓" at 1560 330 size 60 color green
+
+scene "Travelling salesperson" bg dots hold 1 keep hm
+say "Now take a second problem: the travelling salesperson problem."
+move hm by -490 0
+text h "Travelling salesperson (TSP)" at 1000 110 size 90
+text hl "the map from before" at 470 990 size 56 color gray
+say "Here every city connects to every other city, each road has a cost, and you're given a budget K. Can you visit every city once and get home within budget K?"
+node w "" at 1180 380 r 30
++ node xx "" at 1660 380 r 30
++ node y "" at 1660 800 r 30
++ node z "" at 1180 800 r 30
+edge w xx label "5" size 56
++ edge xx y label "4" size 56
++ edge y z label "6" size 56
++ edge z w label "3" size 56
++ edge w y color gray
++ edge xx z color gray
+text l7 "7" at 1265 505 size 56 color gray
++ text l8 "8" at 1575 505 size 56 color gray
+text k "budget K = 20" at 1420 990 size 60
+route w xx y z loop color green dur 0.45 id tr2
+text sum "5 + 4 + 6 + 3 = 18 ≤ 20 ✓" at 1420 250 size 60 color green
+
+scene "The magic trick" bg grid hold 1 keep hm
+say "Here's the magic trick. Suppose you can't solve Hamiltonian cycle, but you do have a fast TSP solver."
+move hm by 490 60
+text hc "Hamiltonian cycle?" at 420 200 size 64
+box bh around hc pad 24
+text ts "fast TSP solver" at 1500 200 size 64
+box bt around ts pad 24 color blue
+arrow from bh to bt dashed
+text dg "disguise it" at 960 130 size 56 font script color violet
+# REVIEW: this reuses the same 6-city map as the Hamiltonian-cycle scene (continuity), so "your original map" really is the original map.
+say "Take your original map. Give every existing road a cost of 1."
+color h1-h2 green
++ color h2-h3 green
++ color h3-h4 green
++ color h4-h5 green
++ color h5-h6 green
++ color h6-h1 green
++ color h1-h4 green
++ color h2-h5 green
+text real "real road = 1\n(solid)" at 380 620 size 56 color green
+say "Draw fake roads between unconnected cities, with a penalty cost of 2."
+edge h1 h3 color orange dashed
++ edge h1 h5 color orange dashed
++ edge h2 h4 color orange dashed
++ edge h2 h6 color orange dashed
++ edge h3 h5 color orange dashed
++ edge h3 h6 color orange dashed
++ edge h4 h6 color orange dashed
+text fake "fake road = 2\n(dashed)" at 1560 620 size 56 color orange
+say "Then ask the TSP solver: can we tour all N cities with a budget of N or less?"
+text q "budget: N = 6" at 1560 840 size 60
+say "Visiting N cities takes N steps, so the only way to stay within N is to never touch a penalty road. If TSP says yes, a Hamiltonian cycle exists."
+route h1 h2 h3 h4 h5 h6 loop color blue dur 0.4 id br
+text tot "1+1+1+1+1+1 = 6 ✓" at 380 840 size 60 color blue
+# ACCURACY: the "no" direction, which makes the reduction airtight.
+say "And if there's no such cycle, every possible tour has to use at least one penalty road, so it costs more than N, and TSP says no."
+text no2 "no cycle →\nover budget ✗" at 1600 940 size 52 color red
+# DIRECTOR: tightened.
+# VIEWER: everyday analogy for a reduction.
+say "This is called a polynomial-time reduction. It's like Google Translate for problems: quickly rewrite one problem in the other one's language, and get the exact same answer."
+text rd "polynomial-time reduction" at 860 1000 size 72
+highlight rd
+
+scene "Why P = NP breaks the world" theme dark bg plain hold 1 transition zoom
+say "And that is why P equals NP would break the modern world."
+text h "if P = NP..." at 960 130 size 110
+# VIEWER: "NP-complete" explained in plain words before it is used.
+say "Because of reductions, the hardest problems in NP form a club called NP-complete. Think of them as the boss level: crack one fast, and you crack them all."
+text one "one fast NP-complete solver" at 960 360 size 72 color yellow
+box bo around one pad 26 color yellow
+# DIRECTOR: Sudoku payoff. Generalised n²×n² Sudoku is NP-complete (Yato and Seta, 2003), so a polynomial-time solver for every size would put all of NP in P, factoring included.
+say "Remember our Sudoku? Blown up to any size, it's one of those NP-complete problems. A fast solver for every size would solve all of NP."
+change one "fast Sudoku solver, any size"
+pop one
+text u1 "online banking" at 420 620 size 64
++ text u2 "HTTPS" at 1500 620 size 64
++ text u3 "crypto wallets" at 700 840 size 64
++ text u4 "passwords" at 1220 840 size 64
+arrow a1 from bo to u1 color yellow
++ arrow a2 from bo to u2 color yellow
++ arrow a3 from bo to u3 color yellow
++ arrow a4 from bo to u4 color yellow
+# ACCURACY: "could collapse", without "in milliseconds". A polynomial algorithm can still be slow in practice.
+say "Assuming the algorithm is practical, the math protecting online banking, HTTPS, crypto wallets and passwords could collapse."
+beat
+mark "security collapses"
+zap bo
+cross u1
++ cross u2
++ cross u3
++ cross u4
+# REVIEW: restored the creator's "proving that" (v1 changed it to "Because").
+say "We'd have to completely reinvent digital security from scratch, proving that when AI starts discovering alien math, it doesn't just solve our puzzles. It rewrites the rules of human trust."
+erase u1 u2 u3 u4 a1 a2 a3 a4
+text tr "it rewrites the rules of human trust" at 960 740 size 80 font script color pink
+# VIEWER: answers the hook. Most researchers believe P ≠ NP (e.g. Gasarch's polls of complexity theorists).
+say "So, will it actually happen? Most computer scientists bet that P does not equal NP. And even a proof that it does might not hand us a practical shortcut."
+text bet "most experts bet: P ≠ NP" at 960 900 size 64 color gray
+
+scene "Custodians of reality" bg plain hold 1
+# REVIEW: fact-check. The Lean code has already been machine-checked (Lean FRO and Mathlib Initiative, 21 Nov 2026). What remains is human understanding and peer review, and the Clay rules require publication plus two years of scrutiny. The original line was: "It's 250,000 pages of Lean code that human mathematicians need to check."
+# DIRECTOR: tightened. The REVIEW correction stands: the Lean is already machine-checked; what is pending is human understanding and refereeing.
+say "Having said all this, the Riemann proof still has to be validated, and that will take a long time. The computer has checked the Lean; human mathematicians still need to understand and referee it."
+text pg "17 million lines of Lean: machine-checked ✓" at 960 260 size 80
+text wt "human understanding & peer review: pending" below pg size 60 color gray gap 30
+text cy "Clay prize: publication + 2 years of scrutiny" below wt size 56 color gray gap 20
+say "No matter how strong AI gets, humans will keep being the validators of reality."
+text cu "humans: the custodians of reality" at 960 700 size 92 color blue
+icon ip person left-of cu size 120 color blue gap 40
+underline cu color blue
+say "We are, in the truest sense, the custodians of reality as it exists. And we need to remember that in these strange times."
+pop cu
+
+scene "Outro" bg grid hold 1.5 transition wipe
+# DIRECTOR: names the channel.
+say "And that's the video. The goal of First Principles Engineer is to distil complex problems down to first principles."
+lockup brand at 960 330 size 120
+sweep brand
+say "Let me know in the comments which concept or engineering challenge you'd like me to break down next."
+text cm "comment: what should I break down next?" at 960 600 size 64 color gray
+# DIRECTOR: "please continue chasing the fundamental truth" restored from the creator's original.
+say "Until next time, please keep chasing the fundamental truth."
+text fin "keep chasing the fundamental truth" at 1010 810 size 76 font script color blue
+bolt left-of fin size 110

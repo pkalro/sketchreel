@@ -1,0 +1,40 @@
+# First Principles Engineer: standalone channel ident (~7.5 s).
+# Paste it as the FIRST scene of any video. It builds its own start ("P = ?"), so it needs nothing before it.
+# Set your speaking speed once, at the top of the whole script (the ident is timed for: wpm 160).
+# For a P vs NP video, change the "?" to "NP" and the neon colour to pink.
+# For a light board, change "theme dark" to "theme light". The colours adapt.
+
+scene "Channel ident" theme dark bg plain transition cut hold 0.8
+text pe "P" at 640 540 size 260 dur 0.35
+text eqs "=" right-of pe size 260 gap 60 dur 0.3
+text q "?" right-of eqs size 260 gap 60 dur 0.3
+neon q color spark dur 0.6
+# The question short-circuits; the "=" becomes a baseline on a drafting grid.
+glitch q dur 0.6
+sparks q color spark n 16 size 240
++ glitch q out dur 0.6
+stretch eqs 1240 26 below pe gap 24 at 960 dur 1
++ blueprint bp dur 1.2
+pop pe
+say "Welcome to First Principles Engineer."
+lockup brand from pe rule eqs at 960 540
+sweep brand
+wait 0.6
+
+# First Principles Engineer: outro end card (~14 s, enough for YouTube's 5-20 s end screen).
+# Paste it as the LAST scene. The dashed slots mark where YouTube's end-screen elements go:
+# a video/playlist on the left, and the Subscribe circle on the right. Add those in YouTube Studio.
+# Swap the say lines for your own sign-off.
+
+scene "End card" theme dark bg plain transition fade hold 1
+blueprint bp step 60 dur 1
++ lockup brand at 960 210 size 120
+say "Thanks for watching. If this made a hard idea feel simple, subscribe."
+box slot at 640 640 720 405 color gray dashed
++ circle subs at 1400 640 150 color gray dashed
+text vl "watch next" at 640 640 size 52 color gray
++ text sl "subscribe" at 1400 640 size 52 color gray
+say "And tell me in the comments what I should break down next."
+type sign "keep chasing the fundamental truth" at 960 960 size 40 track 0.12 color gray cps 28
+sweep brand
+wait 4

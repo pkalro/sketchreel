@@ -1,0 +1,345 @@
+# P vs NP — why it matters, and what AI has to do with it
+# Narration is in the say lines. Record in Present with "Show my narration" on.
+# Final build: reviewer fixes (marked "# REVIEW:") + new animations (neon, node/edge/route, list, count, plot, icon, transitions, keep).
+wpm 160
+board light
+
+scene "P vs NP" font hand bg grid hold 0.6
+# REVIEW: the title is split into three words so the P can carry over into the neon-N moment (stage direction), instead of cutting to a new scene.
+text tp "P" at 620 480 size 300
+text tvs "vs" right-of tp size 300 gap 70
+text tnp "NP" right-of tvs size 300 gap 70
+# REVIEW: visual hook inside the first 10 s (no new narration), teasing the stakes that the video pays off later.
+text hook "the million-dollar question behind every padlock online" at 960 760 size 60 color gray
+say "Hey guys. This video is being recorded at a time when the industry is going through a whirlwind."
+# REVIEW: fact-check. No reliable source found for a Meta CTO (Andrew Bosworth) tweet saying "humanity needs to be ready for what's coming". The closest verifiable statement is Meta's Chief AI Officer Alexandr Wang's X essay "Superintelligence is Arriving" (22 Nov 2026). The original line was: "Meta's CTO has tweeted that humanity needs to be ready for what's coming." Keep it only if you can link the actual tweet.
+say "Meta's AI chief has posted that superintelligence is arriving, and that humanity needs to be ready for what's coming."
+text n1 "Meta's AI chief:\n'superintelligence is arriving'" at 500 180 size 56 color gray
+# REVIEW: hedge. No source shows that all frontier-lab CEOs claim RSI or superintelligence has already been achieved. Wang (not a CEO) says it is arriving and cites the Riemann proof. "claimed proof" matches the Clay Institute's status: "active", not "solved".
+say "Frontier lab leaders are claiming AI is coming for us, and that recursive self-improvement, even superintelligence, is close, thanks to the claimed proof of the Riemann Hypothesis."
+text n2 "AI leaders:\n'RSI is close'" at 1440 180 size 56 color gray
+text n3 "Riemann Hypothesis:\nclaimed AI-assisted proof" at 1440 915 size 56 color gray
+say "And I'm seriously starting this channel to make sure I earn some money when AI takes my job away."
+text n4 "me: starting\na YouTube channel" at 500 915 size 56 color gray
+say "Because whatever AI can do, it cannot tell stories and simplify knowledge for humans."
+erase n1 n2 n3 n4 hook
+say "So the goal today is to cut through the noise, start from first principles, and explain in plain terms why P vs NP has consequences far beyond what today's internet can handle."
+text fp "from first principles" below tvs size 80 color blue gap 40
+underline fp color blue
+# Stage direction: the P carries over to a dark "neon" screen and the N twinkles in front of it.
+beat
+erase tvs tnp fp
+move tp to 1010 540
+theme dark
+bg plain
+prefix tp "N" id n color pink
+neon n color pink twinkle for 4
+wait 0.8
+
+scene "Contents" bg dots hold 0.8 transition wipe
+say "Okay. I'm structuring this video into concrete truths, and building the story from the ground up before we even get to P vs NP."
+text h "Today" at 960 140 size 110
+underline h
+list toc "What is complexity?" "P and NP: just two classes" "Why NP problems matter" "The million-dollar problems" "Can AI crack P vs NP?" "Why P = NP breaks the internet" at 960 590 size 64 numbered dur 0.8
+
+scene "Complexity" bg grid hold 1
+say "Let's start with how problems are categorised by their complexity."
+text h "complexity" at 960 120 size 110
+say "In very simple terms: how hard is it to solve a problem, as the input gets bigger?"
+text d "time to solve  vs  input size n" below h size 64 color gray gap 20
+# REVIEW: typo fix. The original "the time it would take a list of numbers" was missing its verb. "sorting" is the usual example; use whatever task you meant.
+say "Take sorting a list of numbers. A list of 3 numbers takes much less time than a list of 30,000."
+text a "[3, 9, 4]" at 520 470 size 80 font mono
+text af "3 numbers: fast" below a size 60 color green gap 20
+text b "[7, 2, …, 5]" at 1400 470 size 80 font mono
+count bf from 3 to 30000 below b size 60 color orange gap 20 commas suffix " numbers: slower"
+arrow ar from a to b
+say "The time depends on the input size. So every problem can be slotted into a complexity class."
+erase a af b bf ar
+say "Polynomial time is one such class: the problem can be solved in the order of n to the k, where n is the input size and k is a constant."
+text nk "n^k" at 520 420 size 220 color blue
+plot g1 "n" at 1380 660 780 440 ymax 100 label "n"
+plot g2 "n^2" at 1380 660 780 440 ymax 100 label "n²"
+plot g3 "n^3" at 1380 660 780 440 ymax 100 label "n³"
+say "In other words: predictable time, set by the input size n."
+text pr "polynomial time =\npredictable time" below nk size 64 gap 30
+highlight pr
+say "So all your high-school nightmares about n to the k were really about judging how good an algorithm is."
+text gr "n: A+    n²: B    n³: C" at 520 920 size 64 font script
+# REVIEW: restored the creator's "and judged them".
+say "Yes, we've been classists with algorithms, and judged them."
+text cl "classist?" at 300 220 size 80 font script color red
+pop cl
+
+scene "Just two classes" bg plain hold 1
+say "So, continuing with that point: P and NP are just two complexity classes. That's it."
+text pc "P" at 700 500 size 260 color blue
+text npc "NP" at 1240 500 size 260 color green
+box around pc pad 40 color blue
++ box around npc pad 40 color green
+text that "that's it." at 960 860 size 80 font script
+
+scene "Why NP matters" bg dots hold 1.2
+say "Now, NP problems. They are very important."
+text h "NP: hard to find, easy to check" at 960 110 size 84
+say "There are countless problems in this world. Not all of them can be solved with the computing power we have. But many of them can be verified in polynomial time."
+text sv "solve it:\nmaybe millions of years" at 560 500 size 72 color red
+icon ck1 clock below sv size 110 color red gap 30
+text vf "verify an answer:\npolynomial time ✓" at 1360 500 size 72 color green
+icon ck2 check below vf size 110 color green gap 30
+say "Imagine I ask you to find a single delivery route, starting from your city, that visits every surrounding town exactly once and stays under 100 km."
+erase sv vf ck1 ck2
+node home "home" at 960 560 r 36 color red fill yellow solid
+node t1 "Ash" at 560 330
++ node t2 "Bay" at 1360 320
++ node t3 "Cove" at 1560 620 side right
++ node t4 "Dale" at 1200 860
++ node t5 "Elm" at 680 860
++ node t6 "Fen" at 360 600 side left
+edge t1 t2 color gray
++ edge t2 t3 color gray
++ edge t3 t4 color gray
++ edge t4 t5 color gray
++ edge t5 t6 color gray
++ edge t6 t1 color gray
++ edge home t1 color gray
++ edge home t3 color gray
++ edge home t5 color gray
+say "Finding that route from scratch is brutal. The combinations explode into trillions of possibilities."
+text f "finding it: trillions of routes ✗" at 520 990 size 56 color red
+say "But if I hand you one proposed route on a map, you can trace it, check it hits every town once, and add up the kilometres in seconds."
+route home t1 t2 t3 t4 t5 t6 color green dur 0.5 id dr
+count km from 0 to 92 at 1400 990 size 60 color green prefix "checking it: seconds · " suffix " km ✓"
+# REVIEW: restored the creator's "we are not chickening out".
+say "That is an NP problem. And no, we're not chickening out: solving it exactly means trillions of combinations, computation that could run for millions of years. But given an answer, checking it is easy."
+highlight km color green
+
+scene "P inside NP" bg plain hold 1
+say "And polynomial problems are actually a subset of NP problems, because anything you can solve quickly, you can also check quickly."
+circle npo at 960 520 360 color green
+text npl "NP" at 960 250 size 110 color green
+circle po at 960 600 150 color blue
+text pl "P" at 960 600 size 140 color blue
+text cap "solve fast  ⇒  check fast" at 960 960 size 60
+text nnp "NP = checkable in\npolynomial time\n(not 'Not P')" at 1580 520 size 56 color gray
+text same "or is it\nthe same circle?\nnobody knows" at 330 520 size 56 color gray
+
+scene "The trapdoor" bg grid hold 1.2
+say "Now, why are NP problems so special? This asymmetry is what makes the hard ones so foundational to modern life."
+text h "the trapdoor" at 960 110 size 100
+say "Imagine I pick two huge prime numbers, keep them secret, and multiply them together."
+text pp "104,723" at 430 320 size 90 font mono color blue
+text x "×" right-of pp size 90 gap 44
+text qq "104,729" right-of x size 90 font mono color blue gap 44
+text e1 "multiply: instant" at 1540 320 size 56 color green
+say "I share the result, N, publicly. A sender uses N to scramble their message."
+text nn "N = 10,967,535,067" at 900 540 size 100 font mono
+arrow from pp to nn color green
++ arrow from qq to nn color green
+icon lk lock right-of nn size 120 gap 50
+say "If a hacker intercepts N and the scrambled message, finding the two original primes behind N is computationally infeasible. Millions of years."
+text e2 "factoring a real N back: millions of years" at 960 690 size 64 color red
+text e2b "(real keys use primes hundreds of digits long;\nthis toy N would factor instantly)" at 960 820 size 56 color gray
+say "But because I hold the two secret primes, I have the trapdoor. I can unscramble the message in milliseconds."
+box around pp pad 16 color green
++ box around qq pad 16 color green
+icon ky key at 1730 720 size 90 color green
+erase lk
+icon ul unlock right-of nn size 120 gap 50 color green
+# REVIEW: restored the creator's closing sentence. In v1 it was only on screen, not spoken.
+say "Easy to lock and unlock with the secret, practically impossible to reverse-engineer without it."
+text e3 "easy to lock, practically impossible to pick without the key" at 960 975 size 56
+highlight e3
+
+scene "A million dollars" bg plain hold 1
+say "So now we know what P and NP mean. In 2000, the Clay Mathematics Institute picked seven problems that need god-level knowledge and resilience to solve."
+text h "Clay Millennium Prize Problems · 2000" at 960 120 size 80
+text m1 "P vs NP" at 560 290 size 64
+text m2 "Riemann Hypothesis" at 1360 290 size 64
+text m3 "Yang–Mills" at 560 410 size 64
+text m4 "Navier–Stokes" at 1360 410 size 64
+text m5 "Hodge Conjecture" at 560 530 size 64
+text m6 "Birch & Swinnerton-Dyer" at 1360 530 size 64
+text m7 "Poincaré (solved by Perelman, 2003)" at 960 650 size 64 color gray
+say "Solve one, and they award you a million dollars."
+count money from 0 to 1000000 at 960 860 size 120 color green prefix "$" commas suffix " each" dur 1.8
+underline money color green
+circle around m1 color red
+
+scene "November 2026" theme dark bg plain hold 1 transition zoom
+say "Now fast forward to November 2026. AI isn't just writing emails anymore. It's cracking the deepest mysteries in mathematics."
+text h "November 2026" at 960 130 size 110
+say "Just days ago, an AI-assisted proof dropped for one of the seven Millennium Prize Problems: the Riemann Hypothesis."
+text r "Riemann Hypothesis: AI-assisted proof" at 960 290 size 72 color yellow
+neon r color yellow
+text rs "announced 20 Nov · not yet peer-reviewed" below r size 56 color gray gap 16
+# REVIEW: fact-check. The author (Levent Alpöge) said on 23 Nov 2026 that the "250,000+ pages" figure was a joke. The verified number is about 17 million lines of Lean, plus a four-page written sketch. The original line was: "The proof is 250,000 pages long, written in 17 million lines of verification code."
+say "The proof is written in about 17 million lines of Lean verification code. And that viral '250,000 pages' figure? The author says it was a joke."
+count lc from 0 to 17000000 at 960 520 size 110 commas suffix " lines of Lean" dur 2
+text pg "250,000 pages" at 820 690 size 72 color gray
+strike pg
+text jk "(a joke, says the author)" right-of pg size 56 color gray gap 30
+say "A computer has already checked the logic, even though no human has actually read or understood the whole thing yet."
+text ok1 "checked by a computer ✓" at 560 900 size 64 color green
+text no1 "understood by a human ✗" at 1380 900 size 64 color red
+
+scene "Could AI prove P = NP?" theme dark bg plain hold 1 transition cut
+say "And immediately, the internet started panicking about another Millennium problem: P versus NP."
+text eq "P = NP ?" at 960 420 size 220
+say "Could AI prove that P equals NP? Meaning every problem whose answer can be checked quickly can also be solved quickly?"
+text def "checked fast  ⇒  solved fast?" below eq size 64 color gray gap 40
+beat
+zap eq
+
+scene "A misplaced truth" bg grid hold 1
+say "First-principles intuition screams no. Finding a needle in a haystack has to be harder than checking you're holding a needle."
+text f "find the needle" at 560 230 size 80
+text v "check the needle" at 1360 230 size 80
+text fh "hard" below f size 110 color red gap 30
+text vh "easy" below v size 110 color green gap 30
+say "But that intuition hides a massive blind spot. What I call a misplaced truth."
+text mt "we know every algorithm that exists" at 960 640 size 72
+say "We assume we know all the algorithms in the universe. We don't."
+strike mt
+say "Reality might contain a hidden mathematical shortcut that humans simply haven't conceived yet."
+text sc "a hidden shortcut?" at 1010 800 size 80 font script color violet
+bolt left-of sc size 110
+say "If a superintelligent model searches endlessly and hits that algorithmic singularity, we wouldn't just solve one problem. We could reframe every hard problem into that single master algorithm."
+pop sc
+text ma "every hard problem  →  one master algorithm" at 960 960 size 64 color violet
+
+scene "Hamiltonian cycle" bg dots hold 1 transition wipe
+say "Confused? Let's break it down with maps and routes, because getting from A to B is the most fundamental optimisation problem in human life."
+text h "Hamiltonian cycle" at 960 110 size 96
+text ab "A → B" at 960 540 size 160 color gray
+say "Take two famous puzzles. First, the Hamiltonian cycle: given a map of cities and roads, can you start at home, visit every city exactly once, and come back home?"
+erase ab
+node h1 "home" at 960 330 r 30 side above color red fill yellow solid
++ node h2 "" at 1250 450 r 30
++ node h3 "" at 1250 710 r 30
++ node h4 "" at 960 830 r 30
++ node h5 "" at 670 710 r 30
++ node h6 "" at 670 450 r 30
+edge h1 h2 color gray
++ edge h2 h3 color gray
++ edge h3 h4 color gray
++ edge h4 h5 color gray
++ edge h5 h6 color gray
++ edge h6 h1 color gray
++ edge h1 h4 color gray
++ edge h2 h5 color gray
+group hm h1 h2 h3 h4 h5 h6 h1-h2 h2-h3 h3-h4 h4-h5 h5-h6 h6-h1 h1-h4 h2-h5
+route h1 h2 h3 h4 h5 h6 loop color green dur 0.45 id hr
+say "In the worst case, brute-forcing it means checking trillions of combinations."
+text tr "worst case: trillions of tries" at 960 990 size 56 color red
+
+
+scene "Travelling salesperson" bg dots hold 1 keep hm
+say "Now take a second problem: the travelling salesperson problem."
+move hm by -490 0
+text h "Travelling salesperson (TSP)" at 1000 110 size 90
+text hl "the map from before" at 470 990 size 56 color gray
+say "Here every city connects to every other city, each road has a cost, and you're given a budget K. Can you visit every city once and get home within budget K?"
+node w "" at 1180 380 r 30
++ node xx "" at 1660 380 r 30
++ node y "" at 1660 800 r 30
++ node z "" at 1180 800 r 30
+edge w xx label "5" size 56
++ edge xx y label "4" size 56
++ edge y z label "6" size 56
++ edge z w label "3" size 56
++ edge w y color gray
++ edge xx z color gray
+text l7 "7" at 1265 505 size 56 color gray
++ text l8 "8" at 1575 505 size 56 color gray
+text k "budget K = 20" at 1420 990 size 60
+route w xx y z loop color green dur 0.45 id tr2
+text sum "5 + 4 + 6 + 3 = 18 ≤ 20 ✓" at 1420 250 size 60 color green
+
+scene "The magic trick" bg grid hold 1.4 keep hm
+say "Here's the magic trick. Suppose you don't know how to solve Hamiltonian cycle, but you do have a fast solver for TSP."
+move hm by 490 60
+text hc "Hamiltonian cycle?" at 420 200 size 64
+box bh around hc pad 24
+text ts "fast TSP solver" at 1500 200 size 64
+box bt around ts pad 24 color blue
+arrow from bh to bt dashed
+text dg "disguise it" at 960 130 size 56 font script color violet
+# REVIEW: this reuses the same 6-city map as the Hamiltonian-cycle scene (continuity), so "your original map" really is the original map.
+say "Take your original map. Give every existing road a cost of 1."
+color h1-h2 green
++ color h2-h3 green
++ color h3-h4 green
++ color h4-h5 green
++ color h5-h6 green
++ color h6-h1 green
++ color h1-h4 green
++ color h2-h5 green
+text real "real road = 1\n(solid)" at 380 620 size 56 color green
+say "Draw fake roads between unconnected cities, with a penalty cost of 2."
+edge h1 h3 color orange dashed
++ edge h1 h5 color orange dashed
++ edge h2 h4 color orange dashed
++ edge h2 h6 color orange dashed
++ edge h3 h5 color orange dashed
++ edge h3 h6 color orange dashed
++ edge h4 h6 color orange dashed
+text fake "fake road = 2\n(dashed)" at 1560 620 size 56 color orange
+say "Then ask the TSP solver: can we tour all N cities with a budget of N or less?"
+text q "budget: N = 6" at 1560 840 size 60
+say "Visiting N cities takes N steps, so the only way to stay within N is to never touch a penalty road. If TSP says yes, a Hamiltonian cycle exists."
+route h1 h2 h3 h4 h5 h6 loop color blue dur 0.4 id br
+text tot "1+1+1+1+1+1 = 6 ✓" at 380 840 size 60 color blue
+say "In computer science this is called a polynomial-time reduction. You tweak the inputs of one problem to disguise it as another, and get the exact same answer."
+text rd "polynomial-time reduction" at 960 1000 size 72
+highlight rd
+
+scene "Why P = NP breaks the world" theme dark bg plain hold 1.2 transition zoom
+say "And that is why P equals NP would break the modern world."
+text h "if P = NP..." at 960 130 size 110
+say "Because of reductions, solving just one of these hard NP-complete problems fast unlocks all of them."
+text one "one fast NP-complete solver" at 960 360 size 72 color yellow
+box bo around one pad 26 color yellow
+text u1 "online banking" at 420 620 size 64
++ text u2 "HTTPS" at 1500 620 size 64
++ text u3 "crypto wallets" at 700 840 size 64
++ text u4 "passwords" at 1220 840 size 64
+arrow a1 from bo to u1 color yellow
++ arrow a2 from bo to u2 color yellow
++ arrow a3 from bo to u3 color yellow
++ arrow a4 from bo to u4 color yellow
+say "Assuming the algorithm is practical, the math protecting online banking, HTTPS, crypto wallets and passwords collapses in milliseconds."
+beat
+mark "security collapses"
+zap bo
+cross u1
++ cross u2
++ cross u3
++ cross u4
+# REVIEW: restored the creator's "proving that" (v1 changed it to "Because").
+say "We'd have to completely reinvent digital security from scratch, proving that when AI starts discovering alien math, it doesn't just solve our puzzles. It rewrites the rules of human trust."
+erase u1 u2 u3 u4 a1 a2 a3 a4
+text tr "it rewrites the rules of human trust" at 960 740 size 80 font script color pink
+
+scene "Custodians of reality" bg plain hold 1
+# REVIEW: fact-check. The Lean code has already been machine-checked (Lean FRO and Mathlib Initiative, 21 Nov 2026). What remains is human understanding and peer review, and the Clay rules require publication plus two years of scrutiny. The original line was: "It's 250,000 pages of Lean code that human mathematicians need to check."
+say "Having said all this, the Riemann proof still has to be validated, and that will take a long time. A computer has checked its 17 million lines of Lean, but human mathematicians still need to understand and referee it."
+text pg "17 million lines of Lean: machine-checked ✓" at 960 260 size 80
+text wt "human understanding & peer review: pending" below pg size 60 color gray gap 30
+text cy "Clay prize: publication + 2 years of scrutiny" below wt size 56 color gray gap 20
+say "No matter how strong AI gets, humans will keep being the validators of reality."
+text cu "humans: the custodians of reality" at 960 700 size 92 color blue
+icon pe person left-of cu size 120 color blue gap 40
+underline cu color blue
+say "We are, in the truest sense, the custodians of reality as it exists. And we need to remember that in these strange times."
+pop cu
+
+scene "Outro" bg grid hold 1.5 transition wipe
+say "And that's the video. Like I said at the start, the goal of this channel is to distil complex problems down to first principles."
+text h "first principles" at 960 360 size 160
+underline h color red
+say "Let me know in the comments which concept or engineering challenge you'd like me to break down next."
+text cm "comment: what should I break down next?" at 960 620 size 64 color gray
+say "Until next time, keep chasing the fundamental truth."
+text fin "keep chasing the fundamental truth" at 1010 810 size 76 font script color blue
+bolt left-of fin size 110

@@ -1,0 +1,16 @@
+# A request round trip
+scene "Round trip" bg dots
+text a "Browser" at 420 540 size 96
+box ba around a pad 36
+wait 0.3
+text b "Server" at 1500 540 size 96
+box bb around b pad 36 color blue
+wait 0.4
+arrow r1 from ba to bb bend -90
++ text "request" at 960 330 size 56 color gray
+wait 0.5
+pop bb
+arrow r2 from bb to ba bend -90 color green
++ text "response" at 960 760 size 56 color green
+wait 0.6
+highlight a

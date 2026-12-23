@@ -1,0 +1,100 @@
+# Director's cut: narration lives in say lines
+board light
+
+scene "Check" font hand bg plain hold 1.5
+say "Here's a tiny puzzle. Every row has to add up to 15. Is this one right?"
+text h "Every row adds to 15?" at 960 150 size 90
+text r1 "2  7  6" at 840 380 size 110 font mono
++ text r2 "9  5  1" at 840 530 size 110 font mono
++ text r3 "4  3  8" at 840 680 size 110 font mono
+box g at 840 530 560 470
+wait 1.5
+say "Two plus seven plus six... fifteen. Nine, five, one... fifteen. Four, three, eight... yes."
+text k1 "15 ✓" right-of g size 70 color green dy -150 gap 40
+wait 0.3
+text k2 "15 ✓" below k1 size 70 color green gap 80
+wait 0.3
+text k3 "15 ✓" below k2 size 70 color green gap 80
+say "Three seconds."
+text t "checked in 3 seconds" at 960 940 size 64 color green
+highlight t color green
+
+scene "Solve" font hand bg plain hold 1.5
+say "Now the other job. Same rule, blank grid. Fill it in."
+text h "Now fill it in." at 960 150 size 90
+text r1 "?  ?  ?" at 960 380 size 110 font mono color gray
++ text r2 "?  ?  ?" at 960 530 size 110 font mono color gray
++ text r3 "?  ?  ?" at 960 680 size 110 font mono color gray
+box g at 960 530 560 470
+wait 1
+zoom g factor 1.3
+text c "try #1" at 960 880 size 60 color gray
+change r1 "1  2  3"
++ shake g
+change c "try #2"
+change r1 "1  2  4"
+change c "try #5,000"
++ shake g
+zoom reset
+say "A real Sudoku has about 6.7 sextillion finished grids."
+change c "a real Sudoku: 6.7 sextillion grids"
+color c red
+pop c
+wait 1.5
+
+scene "The names" font hand bg grid hold 2
+say "So we have two jobs. Checking an answer..."
+text L "2 7 6\n9 5 1\n4 3 8" at 520 600 size 64 font mono instant
+box bl around L pad 40 color green dur 0.3
+text R "? ? ?\n? ? ?\n? ? ?" at 1400 600 size 64 font mono color gray instant
+box br around R pad 40 color blue dur 0.3
+text lc "easy to check" below bl size 56 color green gap 30
+wait 0.6
+say "...and finding one."
+text rc "easy to solve?" below br size 56 color blue gap 30
+wait 0.8
+say "Computer scientists call puzzles you can check fast 'NP', and the ones you can solve fast 'P'."
+text np "NP" above bl size 140 color green gap 30
+wait 0.6
+text p "P" above br size 140 color blue gap 30
+wait 0.8
+say "Anything easy to solve is easy to check. But the other way?"
+arrow a from np to p bend -90 dashed
++ text al "always?" at 960 160 size 60 font script color red
+wait 1
+say "Is every puzzle that's easy to check also easy to solve? Does P equal NP?"
+erase a al lc rc
++ erase L bl R br
+move p to 760 540
+move np to 1150 540
+text eq "=" at 930 540 size 140
+suffix np "?" color red
+wait 0.6
+say "And on that question mark sits a million dollars."
+beat
+mark "million-dollar zap"
+zap np
+text m "$1,000,000" below eq size 100 color green gap 120
+underline m color green
+wait 1.5
+
+scene "Stakes" theme dark bg plain hold 1
+say "Why so much? Because if the answer is yes..."
+text if "If P = NP..." at 960 170 size 100
+text a "passwords" at 960 380 size 72
+text b "protein folding" at 960 560 size 72
+text c "delivery routes" at 960 740 size 72
+wait 0.5
+say "...every password could be cracked..."
+cross a
+say "...but medicine and logistics would leap forward overnight."
+circle around b color green
++ circle around c color green
+wait 1.5
+erase if a b c
+beat
+text q "So... is it?" at 960 480 size 200
+wait 0.8
+say "Most experts bet no. Nobody can prove it. Let's see why."
+text n "Next: what does “easy” really mean?" below q size 56 color gray gap 60
+wait 1.5
